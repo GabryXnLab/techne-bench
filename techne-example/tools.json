@@ -1,0 +1,79 @@
+{
+  "tools": [
+    {
+      "name": "trova_ordine",
+      "module": "spedizioni",
+      "description": "Cliente di un ordine dato il codice.",
+      "input_schema": {
+        "properties": {
+          "codice": {
+            "description": "Codice ordine",
+            "type": "string"
+          }
+        },
+        "required": [
+          "codice"
+        ],
+        "type": "object"
+      },
+      "effect": "read",
+      "effect_trust": "declared",
+      "idempotent": false,
+      "command": [
+        "sh",
+        "-c",
+        "cat >/dev/null; echo '{\"cliente_id\": \"cli-7\"}'"
+      ]
+    },
+    {
+      "name": "scheda_cliente",
+      "module": "spedizioni",
+      "description": "Città di spedizione di un cliente.",
+      "input_schema": {
+        "properties": {
+          "cliente_id": {
+            "description": "Id cliente",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cliente_id"
+        ],
+        "type": "object"
+      },
+      "effect": "read",
+      "effect_trust": "declared",
+      "idempotent": false,
+      "command": [
+        "sh",
+        "-c",
+        "cat >/dev/null; echo '{\"citta\": \"Torino\"}'"
+      ]
+    },
+    {
+      "name": "temperatura",
+      "module": "spedizioni",
+      "description": "Temperatura attuale in °C di una città.",
+      "input_schema": {
+        "properties": {
+          "citta": {
+            "description": "Nome della città",
+            "type": "string"
+          }
+        },
+        "required": [
+          "citta"
+        ],
+        "type": "object"
+      },
+      "effect": "read",
+      "effect_trust": "declared",
+      "idempotent": false,
+      "command": [
+        "sh",
+        "-c",
+        "cat >/dev/null; echo '{\"temperatura_c\": 12}'"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[package]
+name = "techne-rt-ts"
+description = "Code Mode as a library: TypeScript runtime for techne-core (oxc strips the types, QuickJS runs the JavaScript)."
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/GabryXnLab/techne"
+readme = "../README.md"
+keywords = ["agent", "llm", "code-mode", "sandbox", "typescript"]
+categories = ["development-tools"]
+
+[dependencies]
+techne-core.workspace = true
+serde_json.workspace = true
+rquickjs = { version = "=0.14.0", default-features = false }
+oxc_allocator = "=0.157.0"
+oxc_parser = "=0.157.0"
+oxc_span = "=0.157.0"
+oxc_semantic = "=0.157.0"
+oxc_transformer = "=0.157.0"
+oxc_codegen = "=0.157.0"
+
+[dev-dependencies]
+techne-core = { workspace = true, features = ["testkit"] }

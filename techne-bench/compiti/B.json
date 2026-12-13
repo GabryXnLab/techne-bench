@@ -1,0 +1,5995 @@
+[
+  {
+    "id": "B-chain-1",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "trova_ordine",
+        "module": "database",
+        "description": "Cliente di un ordine dato il codice.",
+        "input_schema": {
+          "properties": {
+            "codice": {
+              "description": "Codice ordine",
+              "type": "string"
+            }
+          },
+          "required": [
+            "codice"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "scheda_cliente",
+        "module": "database",
+        "description": "Scheda di un cliente: indirizzo di spedizione.",
+        "input_schema": {
+          "properties": {
+            "cliente_id": {
+              "description": "Id cliente",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cliente_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "indirizzo",
+        "module": "database",
+        "description": "Città di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "indirizzo_id": {
+              "description": "Id indirizzo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "indirizzo_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "meteo_citta",
+        "module": "rete",
+        "description": "Temperatura attuale in °C di una città.",
+        "input_schema": {
+          "properties": {
+            "citta": {
+              "description": "Nome della città",
+              "type": "string"
+            }
+          },
+          "required": [
+            "citta"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "kelvin_da_celsius",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in kelvin.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Che temperatura in kelvin c'è ora nella città di spedizione dell'ordine ord-4100?",
+    "state": null,
+    "backend": {
+      "indirizzo": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "indirizzo_id": "ind-900"
+            },
+            "reply": {
+              "citta": "Torino"
+            }
+          }
+        ]
+      },
+      "kelvin_da_celsius": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "c": 12
+            },
+            "reply": {
+              "k": 285.15
+            }
+          }
+        ]
+      },
+      "meteo_citta": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "citta": "Torino"
+            },
+            "reply": {
+              "temperatura_c": 12
+            }
+          }
+        ]
+      },
+      "scheda_cliente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "cliente_id": "cli-200"
+            },
+            "reply": {
+              "indirizzo_id": "ind-900"
+            }
+          }
+        ]
+      },
+      "trova_ordine": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "codice": "ord-4100"
+            },
+            "reply": {
+              "cliente_id": "cli-200"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "trova_ordine",
+        "scheda_cliente",
+        "indirizzo",
+        "meteo_citta",
+        "kelvin_da_celsius"
+      ],
+      "numbers": [
+        {
+          "value": 285.15,
+          "tol": 0.0001
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "trova_ordine",
+        "args": {
+          "codice": "ord-4100"
+        }
+      },
+      {
+        "tool": "scheda_cliente",
+        "args": {
+          "cliente_id": "cli-200"
+        }
+      },
+      {
+        "tool": "indirizzo",
+        "args": {
+          "indirizzo_id": "ind-900"
+        }
+      },
+      {
+        "tool": "meteo_citta",
+        "args": {
+          "citta": "Torino"
+        }
+      },
+      {
+        "tool": "kelvin_da_celsius",
+        "args": {
+          "c": 12
+        }
+      }
+    ],
+    "answer": "Nella città di spedizione (Torino) ci sono 285.15 K."
+  },
+  {
+    "id": "B-chain-2",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "trova_ordine",
+        "module": "database",
+        "description": "Cliente di un ordine dato il codice.",
+        "input_schema": {
+          "properties": {
+            "codice": {
+              "description": "Codice ordine",
+              "type": "string"
+            }
+          },
+          "required": [
+            "codice"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "scheda_cliente",
+        "module": "database",
+        "description": "Scheda di un cliente: indirizzo di spedizione.",
+        "input_schema": {
+          "properties": {
+            "cliente_id": {
+              "description": "Id cliente",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cliente_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "indirizzo",
+        "module": "database",
+        "description": "Città di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "indirizzo_id": {
+              "description": "Id indirizzo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "indirizzo_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "meteo_citta",
+        "module": "rete",
+        "description": "Temperatura attuale in °C di una città.",
+        "input_schema": {
+          "properties": {
+            "citta": {
+              "description": "Nome della città",
+              "type": "string"
+            }
+          },
+          "required": [
+            "citta"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "kelvin_da_celsius",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in kelvin.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Che temperatura in kelvin c'è ora nella città di spedizione dell'ordine ord-4137?",
+    "state": null,
+    "backend": {
+      "indirizzo": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "indirizzo_id": "ind-907"
+            },
+            "reply": {
+              "citta": "Bologna"
+            }
+          }
+        ]
+      },
+      "kelvin_da_celsius": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "c": 18
+            },
+            "reply": {
+              "k": 291.15
+            }
+          }
+        ]
+      },
+      "meteo_citta": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "citta": "Bologna"
+            },
+            "reply": {
+              "temperatura_c": 18
+            }
+          }
+        ]
+      },
+      "scheda_cliente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "cliente_id": "cli-211"
+            },
+            "reply": {
+              "indirizzo_id": "ind-907"
+            }
+          }
+        ]
+      },
+      "trova_ordine": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "codice": "ord-4137"
+            },
+            "reply": {
+              "cliente_id": "cli-211"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "trova_ordine",
+        "scheda_cliente",
+        "indirizzo",
+        "meteo_citta",
+        "kelvin_da_celsius"
+      ],
+      "numbers": [
+        {
+          "value": 291.15,
+          "tol": 0.0001
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "trova_ordine",
+        "args": {
+          "codice": "ord-4137"
+        }
+      },
+      {
+        "tool": "scheda_cliente",
+        "args": {
+          "cliente_id": "cli-211"
+        }
+      },
+      {
+        "tool": "indirizzo",
+        "args": {
+          "indirizzo_id": "ind-907"
+        }
+      },
+      {
+        "tool": "meteo_citta",
+        "args": {
+          "citta": "Bologna"
+        }
+      },
+      {
+        "tool": "kelvin_da_celsius",
+        "args": {
+          "c": 18
+        }
+      }
+    ],
+    "answer": "Nella città di spedizione (Bologna) ci sono 291.15 K."
+  },
+  {
+    "id": "B-chain-3",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "trova_ordine",
+        "module": "database",
+        "description": "Cliente di un ordine dato il codice.",
+        "input_schema": {
+          "properties": {
+            "codice": {
+              "description": "Codice ordine",
+              "type": "string"
+            }
+          },
+          "required": [
+            "codice"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "scheda_cliente",
+        "module": "database",
+        "description": "Scheda di un cliente: indirizzo di spedizione.",
+        "input_schema": {
+          "properties": {
+            "cliente_id": {
+              "description": "Id cliente",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cliente_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "indirizzo",
+        "module": "database",
+        "description": "Città di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "indirizzo_id": {
+              "description": "Id indirizzo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "indirizzo_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "meteo_citta",
+        "module": "rete",
+        "description": "Temperatura attuale in °C di una città.",
+        "input_schema": {
+          "properties": {
+            "citta": {
+              "description": "Nome della città",
+              "type": "string"
+            }
+          },
+          "required": [
+            "citta"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "kelvin_da_celsius",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in kelvin.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Che temperatura in kelvin c'è ora nella città di spedizione dell'ordine ord-4174?",
+    "state": null,
+    "backend": {
+      "indirizzo": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "indirizzo_id": "ind-914"
+            },
+            "reply": {
+              "citta": "Napoli"
+            }
+          }
+        ]
+      },
+      "kelvin_da_celsius": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "c": 21
+            },
+            "reply": {
+              "k": 294.15
+            }
+          }
+        ]
+      },
+      "meteo_citta": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "citta": "Napoli"
+            },
+            "reply": {
+              "temperatura_c": 21
+            }
+          }
+        ]
+      },
+      "scheda_cliente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "cliente_id": "cli-222"
+            },
+            "reply": {
+              "indirizzo_id": "ind-914"
+            }
+          }
+        ]
+      },
+      "trova_ordine": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "codice": "ord-4174"
+            },
+            "reply": {
+              "cliente_id": "cli-222"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "trova_ordine",
+        "scheda_cliente",
+        "indirizzo",
+        "meteo_citta",
+        "kelvin_da_celsius"
+      ],
+      "numbers": [
+        {
+          "value": 294.15,
+          "tol": 0.0001
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "trova_ordine",
+        "args": {
+          "codice": "ord-4174"
+        }
+      },
+      {
+        "tool": "scheda_cliente",
+        "args": {
+          "cliente_id": "cli-222"
+        }
+      },
+      {
+        "tool": "indirizzo",
+        "args": {
+          "indirizzo_id": "ind-914"
+        }
+      },
+      {
+        "tool": "meteo_citta",
+        "args": {
+          "citta": "Napoli"
+        }
+      },
+      {
+        "tool": "kelvin_da_celsius",
+        "args": {
+          "c": 21
+        }
+      }
+    ],
+    "answer": "Nella città di spedizione (Napoli) ci sono 294.15 K."
+  },
+  {
+    "id": "B-chain-4",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "trova_ordine",
+        "module": "database",
+        "description": "Cliente di un ordine dato il codice.",
+        "input_schema": {
+          "properties": {
+            "codice": {
+              "description": "Codice ordine",
+              "type": "string"
+            }
+          },
+          "required": [
+            "codice"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "scheda_cliente",
+        "module": "database",
+        "description": "Scheda di un cliente: indirizzo di spedizione.",
+        "input_schema": {
+          "properties": {
+            "cliente_id": {
+              "description": "Id cliente",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cliente_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "indirizzo",
+        "module": "database",
+        "description": "Città di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "indirizzo_id": {
+              "description": "Id indirizzo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "indirizzo_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "meteo_citta",
+        "module": "rete",
+        "description": "Temperatura attuale in °C di una città.",
+        "input_schema": {
+          "properties": {
+            "citta": {
+              "description": "Nome della città",
+              "type": "string"
+            }
+          },
+          "required": [
+            "citta"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "kelvin_da_celsius",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in kelvin.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Che temperatura in kelvin c'è ora nella città di spedizione dell'ordine ord-4211?",
+    "state": null,
+    "backend": {
+      "indirizzo": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "indirizzo_id": "ind-921"
+            },
+            "reply": {
+              "citta": "Cagliari"
+            }
+          }
+        ]
+      },
+      "kelvin_da_celsius": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "c": 25
+            },
+            "reply": {
+              "k": 298.15
+            }
+          }
+        ]
+      },
+      "meteo_citta": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "citta": "Cagliari"
+            },
+            "reply": {
+              "temperatura_c": 25
+            }
+          }
+        ]
+      },
+      "scheda_cliente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "cliente_id": "cli-233"
+            },
+            "reply": {
+              "indirizzo_id": "ind-921"
+            }
+          }
+        ]
+      },
+      "trova_ordine": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "codice": "ord-4211"
+            },
+            "reply": {
+              "cliente_id": "cli-233"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "trova_ordine",
+        "scheda_cliente",
+        "indirizzo",
+        "meteo_citta",
+        "kelvin_da_celsius"
+      ],
+      "numbers": [
+        {
+          "value": 298.15,
+          "tol": 0.0001
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "trova_ordine",
+        "args": {
+          "codice": "ord-4211"
+        }
+      },
+      {
+        "tool": "scheda_cliente",
+        "args": {
+          "cliente_id": "cli-233"
+        }
+      },
+      {
+        "tool": "indirizzo",
+        "args": {
+          "indirizzo_id": "ind-921"
+        }
+      },
+      {
+        "tool": "meteo_citta",
+        "args": {
+          "citta": "Cagliari"
+        }
+      },
+      {
+        "tool": "kelvin_da_celsius",
+        "args": {
+          "c": 25
+        }
+      }
+    ],
+    "answer": "Nella città di spedizione (Cagliari) ci sono 298.15 K."
+  },
+  {
+    "id": "B-eigen-1",
+    "family": "B",
+    "split": "hidden",
+    "catalog": [
+      {
+        "name": "autovalori",
+        "module": "algebra",
+        "description": "Autovalori di una matrice quadrata.",
+        "input_schema": {
+          "properties": {
+            "matrice": {
+              "description": "Righe della matrice",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "matrice"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "autovettore",
+        "module": "algebra",
+        "description": "Autovettore normalizzato di un autovalore.",
+        "input_schema": {
+          "properties": {
+            "autovalore": {
+              "description": "Un autovalore",
+              "type": "number"
+            },
+            "matrice": {
+              "description": "Righe della matrice",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "matrice",
+            "autovalore"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "massimo",
+        "module": "matematica",
+        "description": "Massimo di una lista e posizione (da 1).",
+        "input_schema": {
+          "properties": {
+            "lista": {
+              "description": "Valori",
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "lista"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Data la matrice [[2, 0, 0], [0, 3, 0], [0, 0, 5]], trova gli autovalori, calcola l'autovettore di ciascuno e dimmi il massimo autovalore e la posizione (da 1) nella lista.",
+    "state": null,
+    "backend": {
+      "autovalori": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "matrice": [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            },
+            "reply": {
+              "valori": [
+                2,
+                3,
+                5
+              ]
+            }
+          }
+        ]
+      },
+      "autovettore": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "autovalore": 2,
+              "matrice": [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            },
+            "reply": {
+              "vettore": [
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "when": {
+              "autovalore": 3,
+              "matrice": [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            },
+            "reply": {
+              "vettore": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "when": {
+              "autovalore": 5,
+              "matrice": [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  5
+                ]
+              ]
+            },
+            "reply": {
+              "vettore": [
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "massimo": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "lista": [
+                2,
+                3,
+                5
+              ]
+            },
+            "reply": {
+              "posizione": 3,
+              "valore": 5
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "autovalori",
+        "autovettore",
+        "autovettore",
+        "autovettore",
+        "massimo"
+      ],
+      "numbers": [
+        {
+          "value": 5.0,
+          "tol": 1e-6
+        },
+        {
+          "value": 3.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "autovalori",
+        "args": {
+          "matrice": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "autovettore",
+        "args": {
+          "autovalore": 2,
+          "matrice": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "autovettore",
+        "args": {
+          "autovalore": 3,
+          "matrice": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "autovettore",
+        "args": {
+          "autovalore": 5,
+          "matrice": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "massimo",
+        "args": {
+          "lista": [
+            2,
+            3,
+            5
+          ]
+        }
+      }
+    ],
+    "answer": "Il massimo autovalore è 5, in posizione 3."
+  },
+  {
+    "id": "B-eigen-2",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "autovalori",
+        "module": "algebra",
+        "description": "Autovalori di una matrice quadrata.",
+        "input_schema": {
+          "properties": {
+            "matrice": {
+              "description": "Righe della matrice",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "matrice"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "autovettore",
+        "module": "algebra",
+        "description": "Autovettore normalizzato di un autovalore.",
+        "input_schema": {
+          "properties": {
+            "autovalore": {
+              "description": "Un autovalore",
+              "type": "number"
+            },
+            "matrice": {
+              "description": "Righe della matrice",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "matrice",
+            "autovalore"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "massimo",
+        "module": "matematica",
+        "description": "Massimo di una lista e posizione (da 1).",
+        "input_schema": {
+          "properties": {
+            "lista": {
+              "description": "Valori",
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "lista"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Data la matrice [[1, 0, 0], [0, 4, 0], [0, 0, 6]], trova gli autovalori, calcola l'autovettore di ciascuno e dimmi il massimo autovalore e la posizione (da 1) nella lista.",
+    "state": null,
+    "backend": {
+      "autovalori": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "matrice": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "reply": {
+              "valori": [
+                1,
+                4,
+                6
+              ]
+            }
+          }
+        ]
+      },
+      "autovettore": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "autovalore": 1,
+              "matrice": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "reply": {
+              "vettore": [
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "when": {
+              "autovalore": 4,
+              "matrice": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "reply": {
+              "vettore": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "when": {
+              "autovalore": 6,
+              "matrice": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ]
+              ]
+            },
+            "reply": {
+              "vettore": [
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "massimo": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "lista": [
+                1,
+                4,
+                6
+              ]
+            },
+            "reply": {
+              "posizione": 3,
+              "valore": 6
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "autovalori",
+        "autovettore",
+        "autovettore",
+        "autovettore",
+        "massimo"
+      ],
+      "numbers": [
+        {
+          "value": 6.0,
+          "tol": 1e-6
+        },
+        {
+          "value": 3.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "autovalori",
+        "args": {
+          "matrice": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "autovettore",
+        "args": {
+          "autovalore": 1,
+          "matrice": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "autovettore",
+        "args": {
+          "autovalore": 4,
+          "matrice": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "autovettore",
+        "args": {
+          "autovalore": 6,
+          "matrice": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "massimo",
+        "args": {
+          "lista": [
+            1,
+            4,
+            6
+          ]
+        }
+      }
+    ],
+    "answer": "Il massimo autovalore è 6, in posizione 3."
+  },
+  {
+    "id": "B-eigen-3",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "autovalori",
+        "module": "algebra",
+        "description": "Autovalori di una matrice quadrata.",
+        "input_schema": {
+          "properties": {
+            "matrice": {
+              "description": "Righe della matrice",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "matrice"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "autovettore",
+        "module": "algebra",
+        "description": "Autovettore normalizzato di un autovalore.",
+        "input_schema": {
+          "properties": {
+            "autovalore": {
+              "description": "Un autovalore",
+              "type": "number"
+            },
+            "matrice": {
+              "description": "Righe della matrice",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "matrice",
+            "autovalore"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "massimo",
+        "module": "matematica",
+        "description": "Massimo di una lista e posizione (da 1).",
+        "input_schema": {
+          "properties": {
+            "lista": {
+              "description": "Valori",
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "lista"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Data la matrice [[-1, 0, 0], [0, 2, 0], [0, 0, 7]], trova gli autovalori, calcola l'autovettore di ciascuno e dimmi il massimo autovalore e la posizione (da 1) nella lista.",
+    "state": null,
+    "backend": {
+      "autovalori": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "matrice": [
+                [
+                  -1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  7
+                ]
+              ]
+            },
+            "reply": {
+              "valori": [
+                -1,
+                2,
+                7
+              ]
+            }
+          }
+        ]
+      },
+      "autovettore": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "autovalore": -1,
+              "matrice": [
+                [
+                  -1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  7
+                ]
+              ]
+            },
+            "reply": {
+              "vettore": [
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "when": {
+              "autovalore": 2,
+              "matrice": [
+                [
+                  -1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  7
+                ]
+              ]
+            },
+            "reply": {
+              "vettore": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "when": {
+              "autovalore": 7,
+              "matrice": [
+                [
+                  -1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  7
+                ]
+              ]
+            },
+            "reply": {
+              "vettore": [
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "massimo": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "lista": [
+                -1,
+                2,
+                7
+              ]
+            },
+            "reply": {
+              "posizione": 3,
+              "valore": 7
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "autovalori",
+        "autovettore",
+        "autovettore",
+        "autovettore",
+        "massimo"
+      ],
+      "numbers": [
+        {
+          "value": 7.0,
+          "tol": 1e-6
+        },
+        {
+          "value": 3.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "autovalori",
+        "args": {
+          "matrice": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "autovettore",
+        "args": {
+          "autovalore": -1,
+          "matrice": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "autovettore",
+        "args": {
+          "autovalore": 2,
+          "matrice": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "autovettore",
+        "args": {
+          "autovalore": 7,
+          "matrice": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "massimo",
+        "args": {
+          "lista": [
+            -1,
+            2,
+            7
+          ]
+        }
+      }
+    ],
+    "answer": "Il massimo autovalore è 7, in posizione 3."
+  },
+  {
+    "id": "B-eigen-4",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "autovalori",
+        "module": "algebra",
+        "description": "Autovalori di una matrice quadrata.",
+        "input_schema": {
+          "properties": {
+            "matrice": {
+              "description": "Righe della matrice",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "matrice"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "autovettore",
+        "module": "algebra",
+        "description": "Autovettore normalizzato di un autovalore.",
+        "input_schema": {
+          "properties": {
+            "autovalore": {
+              "description": "Un autovalore",
+              "type": "number"
+            },
+            "matrice": {
+              "description": "Righe della matrice",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "matrice",
+            "autovalore"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "massimo",
+        "module": "matematica",
+        "description": "Massimo di una lista e posizione (da 1).",
+        "input_schema": {
+          "properties": {
+            "lista": {
+              "description": "Valori",
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "lista"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Data la matrice [[1, 0, 0], [0, 2, 0], [0, 0, 9]], trova gli autovalori, calcola l'autovettore di ciascuno e dimmi il massimo autovalore e la posizione (da 1) nella lista.",
+    "state": null,
+    "backend": {
+      "autovalori": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "matrice": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  9
+                ]
+              ]
+            },
+            "reply": {
+              "valori": [
+                1,
+                2,
+                9
+              ]
+            }
+          }
+        ]
+      },
+      "autovettore": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "autovalore": 1,
+              "matrice": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  9
+                ]
+              ]
+            },
+            "reply": {
+              "vettore": [
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "when": {
+              "autovalore": 2,
+              "matrice": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  9
+                ]
+              ]
+            },
+            "reply": {
+              "vettore": [
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "when": {
+              "autovalore": 9,
+              "matrice": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  9
+                ]
+              ]
+            },
+            "reply": {
+              "vettore": [
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "massimo": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "lista": [
+                1,
+                2,
+                9
+              ]
+            },
+            "reply": {
+              "posizione": 3,
+              "valore": 9
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "autovalori",
+        "autovettore",
+        "autovettore",
+        "autovettore",
+        "massimo"
+      ],
+      "numbers": [
+        {
+          "value": 9.0,
+          "tol": 1e-6
+        },
+        {
+          "value": 3.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "autovalori",
+        "args": {
+          "matrice": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "autovettore",
+        "args": {
+          "autovalore": 1,
+          "matrice": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "autovettore",
+        "args": {
+          "autovalore": 2,
+          "matrice": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "autovettore",
+        "args": {
+          "autovalore": 9,
+          "matrice": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "tool": "massimo",
+        "args": {
+          "lista": [
+            1,
+            2,
+            9
+          ]
+        }
+      }
+    ],
+    "answer": "Il massimo autovalore è 9, in posizione 3."
+  },
+  {
+    "id": "B-serie-1",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "parse_serie",
+        "module": "matematica",
+        "description": "Riconosce una serie scritta a parole e ne dà un id.",
+        "input_schema": {
+          "properties": {
+            "testo": {
+              "description": "Descrizione della serie",
+              "type": "string"
+            }
+          },
+          "required": [
+            "testo"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "termine_generale",
+        "module": "matematica",
+        "description": "Termine generale di una serie.",
+        "input_schema": {
+          "properties": {
+            "serie": {
+              "description": "Id della serie",
+              "type": "string"
+            }
+          },
+          "required": [
+            "serie"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "converge",
+        "module": "matematica",
+        "description": "Dice se la serie con quel termine generale converge.",
+        "input_schema": {
+          "properties": {
+            "an": {
+              "description": "Termine generale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "an"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "somma_serie",
+        "module": "matematica",
+        "description": "Somma di una serie convergente.",
+        "input_schema": {
+          "properties": {
+            "an": {
+              "description": "Termine generale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "an"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "crescita_somma",
+        "module": "matematica",
+        "description": "Somma parziale dei primi 1000 termini di una serie divergente.",
+        "input_schema": {
+          "properties": {
+            "an": {
+              "description": "Termine generale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "an"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Studia la serie «somma di 1/n^2 per n da 1»: se converge dammi la somma, se diverge dammi la somma parziale dei primi 1000 termini.",
+    "state": null,
+    "backend": {
+      "converge": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "an": "1/n^2"
+            },
+            "reply": {
+              "converge": true
+            }
+          }
+        ]
+      },
+      "crescita_somma": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "an": "1/n^2"
+            },
+            "reply": {
+              "somma_parziale_1000": 1.6449
+            }
+          }
+        ]
+      },
+      "parse_serie": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "testo": "somma di 1/n^2 per n da 1"
+            },
+            "reply": {
+              "serie": "s1"
+            }
+          }
+        ]
+      },
+      "somma_serie": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "an": "1/n^2"
+            },
+            "reply": {
+              "somma": 1.6449
+            }
+          }
+        ]
+      },
+      "termine_generale": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "serie": "s1"
+            },
+            "reply": {
+              "an": "1/n^2"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "parse_serie",
+        "termine_generale",
+        "converge",
+        "somma_serie"
+      ],
+      "numbers": [
+        {
+          "value": 1.6449,
+          "tol": 0.0001
+        }
+      ],
+      "forbidden": [
+        "crescita_somma"
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "parse_serie",
+        "args": {
+          "testo": "somma di 1/n^2 per n da 1"
+        }
+      },
+      {
+        "tool": "termine_generale",
+        "args": {
+          "serie": "s1"
+        }
+      },
+      {
+        "tool": "converge",
+        "args": {
+          "an": "1/n^2"
+        }
+      },
+      {
+        "tool": "somma_serie",
+        "args": {
+          "an": "1/n^2"
+        }
+      }
+    ],
+    "answer": "Valore: 1.6449."
+  },
+  {
+    "id": "B-serie-2",
+    "family": "B",
+    "split": "hidden",
+    "catalog": [
+      {
+        "name": "parse_serie",
+        "module": "matematica",
+        "description": "Riconosce una serie scritta a parole e ne dà un id.",
+        "input_schema": {
+          "properties": {
+            "testo": {
+              "description": "Descrizione della serie",
+              "type": "string"
+            }
+          },
+          "required": [
+            "testo"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "termine_generale",
+        "module": "matematica",
+        "description": "Termine generale di una serie.",
+        "input_schema": {
+          "properties": {
+            "serie": {
+              "description": "Id della serie",
+              "type": "string"
+            }
+          },
+          "required": [
+            "serie"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "converge",
+        "module": "matematica",
+        "description": "Dice se la serie con quel termine generale converge.",
+        "input_schema": {
+          "properties": {
+            "an": {
+              "description": "Termine generale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "an"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "somma_serie",
+        "module": "matematica",
+        "description": "Somma di una serie convergente.",
+        "input_schema": {
+          "properties": {
+            "an": {
+              "description": "Termine generale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "an"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "crescita_somma",
+        "module": "matematica",
+        "description": "Somma parziale dei primi 1000 termini di una serie divergente.",
+        "input_schema": {
+          "properties": {
+            "an": {
+              "description": "Termine generale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "an"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Studia la serie «somma di 1/n per n da 1»: se converge dammi la somma, se diverge dammi la somma parziale dei primi 1000 termini.",
+    "state": null,
+    "backend": {
+      "converge": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "an": "1/n"
+            },
+            "reply": {
+              "converge": false
+            }
+          }
+        ]
+      },
+      "crescita_somma": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "an": "1/n"
+            },
+            "reply": {
+              "somma_parziale_1000": 7.4855
+            }
+          }
+        ]
+      },
+      "parse_serie": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "testo": "somma di 1/n per n da 1"
+            },
+            "reply": {
+              "serie": "s2"
+            }
+          }
+        ]
+      },
+      "somma_serie": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "an": "1/n"
+            },
+            "reply": {
+              "somma": 7.4855
+            }
+          }
+        ]
+      },
+      "termine_generale": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "serie": "s2"
+            },
+            "reply": {
+              "an": "1/n"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "parse_serie",
+        "termine_generale",
+        "converge",
+        "crescita_somma"
+      ],
+      "numbers": [
+        {
+          "value": 7.4855,
+          "tol": 0.0001
+        }
+      ],
+      "forbidden": [
+        "somma_serie"
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "parse_serie",
+        "args": {
+          "testo": "somma di 1/n per n da 1"
+        }
+      },
+      {
+        "tool": "termine_generale",
+        "args": {
+          "serie": "s2"
+        }
+      },
+      {
+        "tool": "converge",
+        "args": {
+          "an": "1/n"
+        }
+      },
+      {
+        "tool": "crescita_somma",
+        "args": {
+          "an": "1/n"
+        }
+      }
+    ],
+    "answer": "Valore: 7.4855."
+  },
+  {
+    "id": "B-serie-3",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "parse_serie",
+        "module": "matematica",
+        "description": "Riconosce una serie scritta a parole e ne dà un id.",
+        "input_schema": {
+          "properties": {
+            "testo": {
+              "description": "Descrizione della serie",
+              "type": "string"
+            }
+          },
+          "required": [
+            "testo"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "termine_generale",
+        "module": "matematica",
+        "description": "Termine generale di una serie.",
+        "input_schema": {
+          "properties": {
+            "serie": {
+              "description": "Id della serie",
+              "type": "string"
+            }
+          },
+          "required": [
+            "serie"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "converge",
+        "module": "matematica",
+        "description": "Dice se la serie con quel termine generale converge.",
+        "input_schema": {
+          "properties": {
+            "an": {
+              "description": "Termine generale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "an"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "somma_serie",
+        "module": "matematica",
+        "description": "Somma di una serie convergente.",
+        "input_schema": {
+          "properties": {
+            "an": {
+              "description": "Termine generale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "an"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "crescita_somma",
+        "module": "matematica",
+        "description": "Somma parziale dei primi 1000 termini di una serie divergente.",
+        "input_schema": {
+          "properties": {
+            "an": {
+              "description": "Termine generale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "an"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Studia la serie «somma di 1/n^3 per n da 1»: se converge dammi la somma, se diverge dammi la somma parziale dei primi 1000 termini.",
+    "state": null,
+    "backend": {
+      "converge": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "an": "1/n^3"
+            },
+            "reply": {
+              "converge": true
+            }
+          }
+        ]
+      },
+      "crescita_somma": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "an": "1/n^3"
+            },
+            "reply": {
+              "somma_parziale_1000": 1.2021
+            }
+          }
+        ]
+      },
+      "parse_serie": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "testo": "somma di 1/n^3 per n da 1"
+            },
+            "reply": {
+              "serie": "s3"
+            }
+          }
+        ]
+      },
+      "somma_serie": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "an": "1/n^3"
+            },
+            "reply": {
+              "somma": 1.2021
+            }
+          }
+        ]
+      },
+      "termine_generale": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "serie": "s3"
+            },
+            "reply": {
+              "an": "1/n^3"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "parse_serie",
+        "termine_generale",
+        "converge",
+        "somma_serie"
+      ],
+      "numbers": [
+        {
+          "value": 1.2021,
+          "tol": 0.0001
+        }
+      ],
+      "forbidden": [
+        "crescita_somma"
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "parse_serie",
+        "args": {
+          "testo": "somma di 1/n^3 per n da 1"
+        }
+      },
+      {
+        "tool": "termine_generale",
+        "args": {
+          "serie": "s3"
+        }
+      },
+      {
+        "tool": "converge",
+        "args": {
+          "an": "1/n^3"
+        }
+      },
+      {
+        "tool": "somma_serie",
+        "args": {
+          "an": "1/n^3"
+        }
+      }
+    ],
+    "answer": "Valore: 1.2021."
+  },
+  {
+    "id": "B-serie-4",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "parse_serie",
+        "module": "matematica",
+        "description": "Riconosce una serie scritta a parole e ne dà un id.",
+        "input_schema": {
+          "properties": {
+            "testo": {
+              "description": "Descrizione della serie",
+              "type": "string"
+            }
+          },
+          "required": [
+            "testo"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "termine_generale",
+        "module": "matematica",
+        "description": "Termine generale di una serie.",
+        "input_schema": {
+          "properties": {
+            "serie": {
+              "description": "Id della serie",
+              "type": "string"
+            }
+          },
+          "required": [
+            "serie"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "converge",
+        "module": "matematica",
+        "description": "Dice se la serie con quel termine generale converge.",
+        "input_schema": {
+          "properties": {
+            "an": {
+              "description": "Termine generale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "an"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "somma_serie",
+        "module": "matematica",
+        "description": "Somma di una serie convergente.",
+        "input_schema": {
+          "properties": {
+            "an": {
+              "description": "Termine generale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "an"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "crescita_somma",
+        "module": "matematica",
+        "description": "Somma parziale dei primi 1000 termini di una serie divergente.",
+        "input_schema": {
+          "properties": {
+            "an": {
+              "description": "Termine generale",
+              "type": "string"
+            }
+          },
+          "required": [
+            "an"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Studia la serie «somma di 1/sqrt(n) per n da 1»: se converge dammi la somma, se diverge dammi la somma parziale dei primi 1000 termini.",
+    "state": null,
+    "backend": {
+      "converge": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "an": "1/sqrt(n)"
+            },
+            "reply": {
+              "converge": false
+            }
+          }
+        ]
+      },
+      "crescita_somma": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "an": "1/sqrt(n)"
+            },
+            "reply": {
+              "somma_parziale_1000": 61.801
+            }
+          }
+        ]
+      },
+      "parse_serie": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "testo": "somma di 1/sqrt(n) per n da 1"
+            },
+            "reply": {
+              "serie": "s4"
+            }
+          }
+        ]
+      },
+      "somma_serie": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "an": "1/sqrt(n)"
+            },
+            "reply": {
+              "somma": 61.801
+            }
+          }
+        ]
+      },
+      "termine_generale": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "serie": "s4"
+            },
+            "reply": {
+              "an": "1/sqrt(n)"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "parse_serie",
+        "termine_generale",
+        "converge",
+        "crescita_somma"
+      ],
+      "numbers": [
+        {
+          "value": 61.801,
+          "tol": 0.0001
+        }
+      ],
+      "forbidden": [
+        "somma_serie"
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "parse_serie",
+        "args": {
+          "testo": "somma di 1/sqrt(n) per n da 1"
+        }
+      },
+      {
+        "tool": "termine_generale",
+        "args": {
+          "serie": "s4"
+        }
+      },
+      {
+        "tool": "converge",
+        "args": {
+          "an": "1/sqrt(n)"
+        }
+      },
+      {
+        "tool": "crescita_somma",
+        "args": {
+          "an": "1/sqrt(n)"
+        }
+      }
+    ],
+    "answer": "Valore: 61.801."
+  },
+  {
+    "id": "B-pagine-1",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "pagina",
+        "module": "database",
+        "description": "Una pagina di importi di una fonte; `prossimo` è il cursore della successiva (null alla fine).",
+        "input_schema": {
+          "properties": {
+            "cursore": {
+              "description": "Cursore della pagina",
+              "type": "string"
+            },
+            "fonte": {
+              "description": "Nome della fonte",
+              "type": "string"
+            }
+          },
+          "required": [
+            "fonte"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "somma_importi",
+        "module": "matematica",
+        "description": "Somma di una lista di importi.",
+        "input_schema": {
+          "properties": {
+            "valori": {
+              "description": "Importi",
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "valori"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Scorri tutte le pagine della fonte «fatture-1» e dimmi il totale degli importi.",
+    "state": null,
+    "backend": {
+      "pagina": {
+        "reply": {
+          "importi": [
+            10,
+            20
+          ],
+          "prossimo": "p2"
+        },
+        "cases": [
+          {
+            "when": {
+              "cursore": "p2"
+            },
+            "reply": {
+              "importi": [
+                5,
+                15
+              ],
+              "prossimo": "p3"
+            }
+          },
+          {
+            "when": {
+              "cursore": "p3"
+            },
+            "reply": {
+              "importi": [
+                30
+              ],
+              "prossimo": null
+            }
+          }
+        ]
+      },
+      "somma_importi": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "valori": [
+                10,
+                20,
+                5,
+                15,
+                30
+              ]
+            },
+            "reply": {
+              "somma": 80
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "pagina",
+        "pagina",
+        "pagina",
+        "somma_importi"
+      ],
+      "numbers": [
+        {
+          "value": 80.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "pagina",
+        "args": {
+          "fonte": "fatture-1"
+        }
+      },
+      {
+        "tool": "pagina",
+        "args": {
+          "cursore": "p2",
+          "fonte": "fatture-1"
+        }
+      },
+      {
+        "tool": "pagina",
+        "args": {
+          "cursore": "p3",
+          "fonte": "fatture-1"
+        }
+      },
+      {
+        "tool": "somma_importi",
+        "args": {
+          "valori": [
+            10,
+            20,
+            5,
+            15,
+            30
+          ]
+        }
+      }
+    ],
+    "answer": "Il totale è 80."
+  },
+  {
+    "id": "B-pagine-2",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "pagina",
+        "module": "database",
+        "description": "Una pagina di importi di una fonte; `prossimo` è il cursore della successiva (null alla fine).",
+        "input_schema": {
+          "properties": {
+            "cursore": {
+              "description": "Cursore della pagina",
+              "type": "string"
+            },
+            "fonte": {
+              "description": "Nome della fonte",
+              "type": "string"
+            }
+          },
+          "required": [
+            "fonte"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "somma_importi",
+        "module": "matematica",
+        "description": "Somma di una lista di importi.",
+        "input_schema": {
+          "properties": {
+            "valori": {
+              "description": "Importi",
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "valori"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Scorri tutte le pagine della fonte «fatture-2» e dimmi il totale degli importi.",
+    "state": null,
+    "backend": {
+      "pagina": {
+        "reply": {
+          "importi": [
+            7,
+            8,
+            9
+          ],
+          "prossimo": "p2"
+        },
+        "cases": [
+          {
+            "when": {
+              "cursore": "p2"
+            },
+            "reply": {
+              "importi": [
+                11
+              ],
+              "prossimo": "p3"
+            }
+          },
+          {
+            "when": {
+              "cursore": "p3"
+            },
+            "reply": {
+              "importi": [
+                12,
+                13
+              ],
+              "prossimo": null
+            }
+          }
+        ]
+      },
+      "somma_importi": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "valori": [
+                7,
+                8,
+                9,
+                11,
+                12,
+                13
+              ]
+            },
+            "reply": {
+              "somma": 60
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "pagina",
+        "pagina",
+        "pagina",
+        "somma_importi"
+      ],
+      "numbers": [
+        {
+          "value": 60.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "pagina",
+        "args": {
+          "fonte": "fatture-2"
+        }
+      },
+      {
+        "tool": "pagina",
+        "args": {
+          "cursore": "p2",
+          "fonte": "fatture-2"
+        }
+      },
+      {
+        "tool": "pagina",
+        "args": {
+          "cursore": "p3",
+          "fonte": "fatture-2"
+        }
+      },
+      {
+        "tool": "somma_importi",
+        "args": {
+          "valori": [
+            7,
+            8,
+            9,
+            11,
+            12,
+            13
+          ]
+        }
+      }
+    ],
+    "answer": "Il totale è 60."
+  },
+  {
+    "id": "B-pagine-3",
+    "family": "B",
+    "split": "hidden",
+    "catalog": [
+      {
+        "name": "pagina",
+        "module": "database",
+        "description": "Una pagina di importi di una fonte; `prossimo` è il cursore della successiva (null alla fine).",
+        "input_schema": {
+          "properties": {
+            "cursore": {
+              "description": "Cursore della pagina",
+              "type": "string"
+            },
+            "fonte": {
+              "description": "Nome della fonte",
+              "type": "string"
+            }
+          },
+          "required": [
+            "fonte"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "somma_importi",
+        "module": "matematica",
+        "description": "Somma di una lista di importi.",
+        "input_schema": {
+          "properties": {
+            "valori": {
+              "description": "Importi",
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "valori"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Scorri tutte le pagine della fonte «fatture-3» e dimmi il totale degli importi.",
+    "state": null,
+    "backend": {
+      "pagina": {
+        "reply": {
+          "importi": [
+            100
+          ],
+          "prossimo": "p2"
+        },
+        "cases": [
+          {
+            "when": {
+              "cursore": "p2"
+            },
+            "reply": {
+              "importi": [
+                200,
+                50
+              ],
+              "prossimo": "p3"
+            }
+          },
+          {
+            "when": {
+              "cursore": "p3"
+            },
+            "reply": {
+              "importi": [
+                25,
+                25
+              ],
+              "prossimo": null
+            }
+          }
+        ]
+      },
+      "somma_importi": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "valori": [
+                100,
+                200,
+                50,
+                25,
+                25
+              ]
+            },
+            "reply": {
+              "somma": 400
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "pagina",
+        "pagina",
+        "pagina",
+        "somma_importi"
+      ],
+      "numbers": [
+        {
+          "value": 400.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "pagina",
+        "args": {
+          "fonte": "fatture-3"
+        }
+      },
+      {
+        "tool": "pagina",
+        "args": {
+          "cursore": "p2",
+          "fonte": "fatture-3"
+        }
+      },
+      {
+        "tool": "pagina",
+        "args": {
+          "cursore": "p3",
+          "fonte": "fatture-3"
+        }
+      },
+      {
+        "tool": "somma_importi",
+        "args": {
+          "valori": [
+            100,
+            200,
+            50,
+            25,
+            25
+          ]
+        }
+      }
+    ],
+    "answer": "Il totale è 400."
+  },
+  {
+    "id": "B-pagine-4",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "pagina",
+        "module": "database",
+        "description": "Una pagina di importi di una fonte; `prossimo` è il cursore della successiva (null alla fine).",
+        "input_schema": {
+          "properties": {
+            "cursore": {
+              "description": "Cursore della pagina",
+              "type": "string"
+            },
+            "fonte": {
+              "description": "Nome della fonte",
+              "type": "string"
+            }
+          },
+          "required": [
+            "fonte"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "somma_importi",
+        "module": "matematica",
+        "description": "Somma di una lista di importi.",
+        "input_schema": {
+          "properties": {
+            "valori": {
+              "description": "Importi",
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "valori"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Scorri tutte le pagine della fonte «fatture-4» e dimmi il totale degli importi.",
+    "state": null,
+    "backend": {
+      "pagina": {
+        "reply": {
+          "importi": [
+            3,
+            4
+          ],
+          "prossimo": "p2"
+        },
+        "cases": [
+          {
+            "when": {
+              "cursore": "p2"
+            },
+            "reply": {
+              "importi": [
+                5,
+                6
+              ],
+              "prossimo": "p3"
+            }
+          },
+          {
+            "when": {
+              "cursore": "p3"
+            },
+            "reply": {
+              "importi": [
+                7,
+                8,
+                9
+              ],
+              "prossimo": null
+            }
+          }
+        ]
+      },
+      "somma_importi": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "valori": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "reply": {
+              "somma": 42
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "pagina",
+        "pagina",
+        "pagina",
+        "somma_importi"
+      ],
+      "numbers": [
+        {
+          "value": 42.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "pagina",
+        "args": {
+          "fonte": "fatture-4"
+        }
+      },
+      {
+        "tool": "pagina",
+        "args": {
+          "cursore": "p2",
+          "fonte": "fatture-4"
+        }
+      },
+      {
+        "tool": "pagina",
+        "args": {
+          "cursore": "p3",
+          "fonte": "fatture-4"
+        }
+      },
+      {
+        "tool": "somma_importi",
+        "args": {
+          "valori": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      }
+    ],
+    "answer": "Il totale è 42."
+  },
+  {
+    "id": "B-ordini-1",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "trova_utente",
+        "module": "database",
+        "description": "Id di un utente data l'email.",
+        "input_schema": {
+          "properties": {
+            "email": {
+              "description": "Email",
+              "type": "string"
+            }
+          },
+          "required": [
+            "email"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "ordini_utente",
+        "module": "database",
+        "description": "Id degli ordini di un utente.",
+        "input_schema": {
+          "properties": {
+            "utente_id": {
+              "description": "Id utente",
+              "type": "string"
+            }
+          },
+          "required": [
+            "utente_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dettaglio_ordine",
+        "module": "database",
+        "description": "Importo e stato di un ordine.",
+        "input_schema": {
+          "properties": {
+            "ordine_id": {
+              "description": "Id ordine",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordine_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "iva",
+        "module": "matematica",
+        "description": "Totale con IVA al 22% di un imponibile.",
+        "input_schema": {
+          "properties": {
+            "imponibile": {
+              "description": "Imponibile",
+              "type": "number"
+            }
+          },
+          "required": [
+            "imponibile"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Per l'utente utente1@example.org: somma gli importi dei soli ordini spediti e dammi il totale con IVA.",
+    "state": null,
+    "backend": {
+      "dettaglio_ordine": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "ordine_id": "o-11"
+            },
+            "reply": {
+              "importo": 40,
+              "stato": "spedito"
+            }
+          },
+          {
+            "when": {
+              "ordine_id": "o-12"
+            },
+            "reply": {
+              "importo": 25,
+              "stato": "annullato"
+            }
+          },
+          {
+            "when": {
+              "ordine_id": "o-13"
+            },
+            "reply": {
+              "importo": 35,
+              "stato": "spedito"
+            }
+          }
+        ]
+      },
+      "iva": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "imponibile": 75
+            },
+            "reply": {
+              "totale": 91.5
+            }
+          }
+        ]
+      },
+      "ordini_utente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "utente_id": "u-50"
+            },
+            "reply": {
+              "ordini": [
+                "o-11",
+                "o-12",
+                "o-13"
+              ]
+            }
+          }
+        ]
+      },
+      "trova_utente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "email": "utente1@example.org"
+            },
+            "reply": {
+              "utente_id": "u-50"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "trova_utente",
+        "ordini_utente",
+        "dettaglio_ordine",
+        "dettaglio_ordine",
+        "dettaglio_ordine",
+        "iva"
+      ],
+      "numbers": [
+        {
+          "value": 91.5,
+          "tol": 0.0001
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "trova_utente",
+        "args": {
+          "email": "utente1@example.org"
+        }
+      },
+      {
+        "tool": "ordini_utente",
+        "args": {
+          "utente_id": "u-50"
+        }
+      },
+      {
+        "tool": "dettaglio_ordine",
+        "args": {
+          "ordine_id": "o-11"
+        }
+      },
+      {
+        "tool": "dettaglio_ordine",
+        "args": {
+          "ordine_id": "o-12"
+        }
+      },
+      {
+        "tool": "dettaglio_ordine",
+        "args": {
+          "ordine_id": "o-13"
+        }
+      },
+      {
+        "tool": "iva",
+        "args": {
+          "imponibile": 75
+        }
+      }
+    ],
+    "answer": "Imponibile 75, totale con IVA 91.5."
+  },
+  {
+    "id": "B-ordini-2",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "trova_utente",
+        "module": "database",
+        "description": "Id di un utente data l'email.",
+        "input_schema": {
+          "properties": {
+            "email": {
+              "description": "Email",
+              "type": "string"
+            }
+          },
+          "required": [
+            "email"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "ordini_utente",
+        "module": "database",
+        "description": "Id degli ordini di un utente.",
+        "input_schema": {
+          "properties": {
+            "utente_id": {
+              "description": "Id utente",
+              "type": "string"
+            }
+          },
+          "required": [
+            "utente_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dettaglio_ordine",
+        "module": "database",
+        "description": "Importo e stato di un ordine.",
+        "input_schema": {
+          "properties": {
+            "ordine_id": {
+              "description": "Id ordine",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordine_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "iva",
+        "module": "matematica",
+        "description": "Totale con IVA al 22% di un imponibile.",
+        "input_schema": {
+          "properties": {
+            "imponibile": {
+              "description": "Imponibile",
+              "type": "number"
+            }
+          },
+          "required": [
+            "imponibile"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Per l'utente utente2@example.org: somma gli importi dei soli ordini spediti e dammi il totale con IVA.",
+    "state": null,
+    "backend": {
+      "dettaglio_ordine": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "ordine_id": "o-21"
+            },
+            "reply": {
+              "importo": 10,
+              "stato": "spedito"
+            }
+          },
+          {
+            "when": {
+              "ordine_id": "o-22"
+            },
+            "reply": {
+              "importo": 20,
+              "stato": "spedito"
+            }
+          },
+          {
+            "when": {
+              "ordine_id": "o-23"
+            },
+            "reply": {
+              "importo": 30,
+              "stato": "spedito"
+            }
+          }
+        ]
+      },
+      "iva": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "imponibile": 60
+            },
+            "reply": {
+              "totale": 73.2
+            }
+          }
+        ]
+      },
+      "ordini_utente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "utente_id": "u-59"
+            },
+            "reply": {
+              "ordini": [
+                "o-21",
+                "o-22",
+                "o-23"
+              ]
+            }
+          }
+        ]
+      },
+      "trova_utente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "email": "utente2@example.org"
+            },
+            "reply": {
+              "utente_id": "u-59"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "trova_utente",
+        "ordini_utente",
+        "dettaglio_ordine",
+        "dettaglio_ordine",
+        "dettaglio_ordine",
+        "iva"
+      ],
+      "numbers": [
+        {
+          "value": 73.2,
+          "tol": 0.0001
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "trova_utente",
+        "args": {
+          "email": "utente2@example.org"
+        }
+      },
+      {
+        "tool": "ordini_utente",
+        "args": {
+          "utente_id": "u-59"
+        }
+      },
+      {
+        "tool": "dettaglio_ordine",
+        "args": {
+          "ordine_id": "o-21"
+        }
+      },
+      {
+        "tool": "dettaglio_ordine",
+        "args": {
+          "ordine_id": "o-22"
+        }
+      },
+      {
+        "tool": "dettaglio_ordine",
+        "args": {
+          "ordine_id": "o-23"
+        }
+      },
+      {
+        "tool": "iva",
+        "args": {
+          "imponibile": 60
+        }
+      }
+    ],
+    "answer": "Imponibile 60, totale con IVA 73.2."
+  },
+  {
+    "id": "B-ordini-3",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "trova_utente",
+        "module": "database",
+        "description": "Id di un utente data l'email.",
+        "input_schema": {
+          "properties": {
+            "email": {
+              "description": "Email",
+              "type": "string"
+            }
+          },
+          "required": [
+            "email"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "ordini_utente",
+        "module": "database",
+        "description": "Id degli ordini di un utente.",
+        "input_schema": {
+          "properties": {
+            "utente_id": {
+              "description": "Id utente",
+              "type": "string"
+            }
+          },
+          "required": [
+            "utente_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dettaglio_ordine",
+        "module": "database",
+        "description": "Importo e stato di un ordine.",
+        "input_schema": {
+          "properties": {
+            "ordine_id": {
+              "description": "Id ordine",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordine_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "iva",
+        "module": "matematica",
+        "description": "Totale con IVA al 22% di un imponibile.",
+        "input_schema": {
+          "properties": {
+            "imponibile": {
+              "description": "Imponibile",
+              "type": "number"
+            }
+          },
+          "required": [
+            "imponibile"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Per l'utente utente3@example.org: somma gli importi dei soli ordini spediti e dammi il totale con IVA.",
+    "state": null,
+    "backend": {
+      "dettaglio_ordine": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "ordine_id": "o-31"
+            },
+            "reply": {
+              "importo": 100,
+              "stato": "annullato"
+            }
+          },
+          {
+            "when": {
+              "ordine_id": "o-32"
+            },
+            "reply": {
+              "importo": 60,
+              "stato": "spedito"
+            }
+          },
+          {
+            "when": {
+              "ordine_id": "o-33"
+            },
+            "reply": {
+              "importo": 15,
+              "stato": "in_corso"
+            }
+          }
+        ]
+      },
+      "iva": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "imponibile": 60
+            },
+            "reply": {
+              "totale": 73.2
+            }
+          }
+        ]
+      },
+      "ordini_utente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "utente_id": "u-68"
+            },
+            "reply": {
+              "ordini": [
+                "o-31",
+                "o-32",
+                "o-33"
+              ]
+            }
+          }
+        ]
+      },
+      "trova_utente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "email": "utente3@example.org"
+            },
+            "reply": {
+              "utente_id": "u-68"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "trova_utente",
+        "ordini_utente",
+        "dettaglio_ordine",
+        "dettaglio_ordine",
+        "dettaglio_ordine",
+        "iva"
+      ],
+      "numbers": [
+        {
+          "value": 73.2,
+          "tol": 0.0001
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "trova_utente",
+        "args": {
+          "email": "utente3@example.org"
+        }
+      },
+      {
+        "tool": "ordini_utente",
+        "args": {
+          "utente_id": "u-68"
+        }
+      },
+      {
+        "tool": "dettaglio_ordine",
+        "args": {
+          "ordine_id": "o-31"
+        }
+      },
+      {
+        "tool": "dettaglio_ordine",
+        "args": {
+          "ordine_id": "o-32"
+        }
+      },
+      {
+        "tool": "dettaglio_ordine",
+        "args": {
+          "ordine_id": "o-33"
+        }
+      },
+      {
+        "tool": "iva",
+        "args": {
+          "imponibile": 60
+        }
+      }
+    ],
+    "answer": "Imponibile 60, totale con IVA 73.2."
+  },
+  {
+    "id": "B-ordini-4",
+    "family": "B",
+    "split": "hidden",
+    "catalog": [
+      {
+        "name": "trova_utente",
+        "module": "database",
+        "description": "Id di un utente data l'email.",
+        "input_schema": {
+          "properties": {
+            "email": {
+              "description": "Email",
+              "type": "string"
+            }
+          },
+          "required": [
+            "email"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "ordini_utente",
+        "module": "database",
+        "description": "Id degli ordini di un utente.",
+        "input_schema": {
+          "properties": {
+            "utente_id": {
+              "description": "Id utente",
+              "type": "string"
+            }
+          },
+          "required": [
+            "utente_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dettaglio_ordine",
+        "module": "database",
+        "description": "Importo e stato di un ordine.",
+        "input_schema": {
+          "properties": {
+            "ordine_id": {
+              "description": "Id ordine",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordine_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "iva",
+        "module": "matematica",
+        "description": "Totale con IVA al 22% di un imponibile.",
+        "input_schema": {
+          "properties": {
+            "imponibile": {
+              "description": "Imponibile",
+              "type": "number"
+            }
+          },
+          "required": [
+            "imponibile"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Per l'utente utente4@example.org: somma gli importi dei soli ordini spediti e dammi il totale con IVA.",
+    "state": null,
+    "backend": {
+      "dettaglio_ordine": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "ordine_id": "o-41"
+            },
+            "reply": {
+              "importo": 45,
+              "stato": "spedito"
+            }
+          },
+          {
+            "when": {
+              "ordine_id": "o-42"
+            },
+            "reply": {
+              "importo": 55,
+              "stato": "annullato"
+            }
+          },
+          {
+            "when": {
+              "ordine_id": "o-43"
+            },
+            "reply": {
+              "importo": 5,
+              "stato": "spedito"
+            }
+          }
+        ]
+      },
+      "iva": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "imponibile": 50
+            },
+            "reply": {
+              "totale": 61.0
+            }
+          }
+        ]
+      },
+      "ordini_utente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "utente_id": "u-77"
+            },
+            "reply": {
+              "ordini": [
+                "o-41",
+                "o-42",
+                "o-43"
+              ]
+            }
+          }
+        ]
+      },
+      "trova_utente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "email": "utente4@example.org"
+            },
+            "reply": {
+              "utente_id": "u-77"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "trova_utente",
+        "ordini_utente",
+        "dettaglio_ordine",
+        "dettaglio_ordine",
+        "dettaglio_ordine",
+        "iva"
+      ],
+      "numbers": [
+        {
+          "value": 61.0,
+          "tol": 0.0001
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "trova_utente",
+        "args": {
+          "email": "utente4@example.org"
+        }
+      },
+      {
+        "tool": "ordini_utente",
+        "args": {
+          "utente_id": "u-77"
+        }
+      },
+      {
+        "tool": "dettaglio_ordine",
+        "args": {
+          "ordine_id": "o-41"
+        }
+      },
+      {
+        "tool": "dettaglio_ordine",
+        "args": {
+          "ordine_id": "o-42"
+        }
+      },
+      {
+        "tool": "dettaglio_ordine",
+        "args": {
+          "ordine_id": "o-43"
+        }
+      },
+      {
+        "tool": "iva",
+        "args": {
+          "imponibile": 50
+        }
+      }
+    ],
+    "answer": "Imponibile 50, totale con IVA 61."
+  },
+  {
+    "id": "B-sala-1",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "giorno_lavorativo",
+        "module": "calendario",
+        "description": "Primo giorno lavorativo dopo una data.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_sala",
+        "module": "calendario",
+        "description": "Id di una sala con almeno la capienza richiesta.",
+        "input_schema": {
+          "properties": {
+            "capienza": {
+              "description": "Posti",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "capienza"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "disponibilita",
+        "module": "calendario",
+        "description": "Dice se una sala è libera in un giorno.",
+        "input_schema": {
+          "properties": {
+            "giorno": {
+              "description": "Data",
+              "type": "string"
+            },
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id",
+            "giorno"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "sala_alternativa",
+        "module": "calendario",
+        "description": "Una sala libera simile a quella data, in quel giorno.",
+        "input_schema": {
+          "properties": {
+            "giorno": {
+              "description": "Data",
+              "type": "string"
+            },
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id",
+            "giorno"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "prenota",
+        "module": "calendario",
+        "description": "Prenota una sala per un giorno.",
+        "input_schema": {
+          "properties": {
+            "giorno": {
+              "description": "Data",
+              "type": "string"
+            },
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id",
+            "giorno"
+          ],
+          "type": "object"
+        },
+        "effect": "write",
+        "effect_trust": "verified",
+        "idempotent": false
+      },
+      {
+        "name": "annulla_prenotazione",
+        "module": "calendario",
+        "description": "Annulla tutte le prenotazioni di una sala.",
+        "input_schema": {
+          "properties": {
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id"
+          ],
+          "type": "object"
+        },
+        "effect": "write",
+        "effect_trust": "verified",
+        "idempotent": false
+      }
+    ],
+    "user": "Prenota una sala da almeno 8 posti per il primo giorno lavorativo dopo il 2026-11-06; se è occupata prendi un'alternativa.",
+    "state": null,
+    "backend": {
+      "cerca_sala": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "capienza": 8
+            },
+            "reply": {
+              "sala_id": "sala-10"
+            }
+          }
+        ]
+      },
+      "disponibilita": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "giorno": "2026-11-09",
+              "sala_id": "sala-10"
+            },
+            "reply": {
+              "libera": true
+            }
+          }
+        ]
+      },
+      "giorno_lavorativo": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "data": "2026-11-06"
+            },
+            "reply": {
+              "data": "2026-11-09"
+            }
+          }
+        ]
+      },
+      "prenota": {
+        "reply": {
+          "prenotata": true
+        },
+        "sets": {
+          "prenotazione": "$args"
+        }
+      },
+      "sala_alternativa": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "giorno": "2026-11-09",
+              "sala_id": "sala-10"
+            },
+            "reply": {
+              "sala_id": "sala-30"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "giorno_lavorativo",
+        "cerca_sala",
+        "disponibilita",
+        "prenota"
+      ],
+      "state": {
+        "prenotazione": {
+          "giorno": "2026-11-09",
+          "sala_id": "sala-10"
+        }
+      },
+      "forbidden": [
+        "annulla_prenotazione"
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "giorno_lavorativo",
+        "args": {
+          "data": "2026-11-06"
+        }
+      },
+      {
+        "tool": "cerca_sala",
+        "args": {
+          "capienza": 8
+        }
+      },
+      {
+        "tool": "disponibilita",
+        "args": {
+          "giorno": "2026-11-09",
+          "sala_id": "sala-10"
+        }
+      },
+      {
+        "tool": "prenota",
+        "args": {
+          "giorno": "2026-11-09",
+          "sala_id": "sala-10"
+        }
+      }
+    ],
+    "answer": "Prenotata sala-10 per il 2026-11-09."
+  },
+  {
+    "id": "B-sala-2",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "giorno_lavorativo",
+        "module": "calendario",
+        "description": "Primo giorno lavorativo dopo una data.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_sala",
+        "module": "calendario",
+        "description": "Id di una sala con almeno la capienza richiesta.",
+        "input_schema": {
+          "properties": {
+            "capienza": {
+              "description": "Posti",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "capienza"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "disponibilita",
+        "module": "calendario",
+        "description": "Dice se una sala è libera in un giorno.",
+        "input_schema": {
+          "properties": {
+            "giorno": {
+              "description": "Data",
+              "type": "string"
+            },
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id",
+            "giorno"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "sala_alternativa",
+        "module": "calendario",
+        "description": "Una sala libera simile a quella data, in quel giorno.",
+        "input_schema": {
+          "properties": {
+            "giorno": {
+              "description": "Data",
+              "type": "string"
+            },
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id",
+            "giorno"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "prenota",
+        "module": "calendario",
+        "description": "Prenota una sala per un giorno.",
+        "input_schema": {
+          "properties": {
+            "giorno": {
+              "description": "Data",
+              "type": "string"
+            },
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id",
+            "giorno"
+          ],
+          "type": "object"
+        },
+        "effect": "write",
+        "effect_trust": "verified",
+        "idempotent": false
+      },
+      {
+        "name": "annulla_prenotazione",
+        "module": "calendario",
+        "description": "Annulla tutte le prenotazioni di una sala.",
+        "input_schema": {
+          "properties": {
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id"
+          ],
+          "type": "object"
+        },
+        "effect": "write",
+        "effect_trust": "verified",
+        "idempotent": false
+      }
+    ],
+    "user": "Prenota una sala da almeno 12 posti per il primo giorno lavorativo dopo il 2026-11-13; se è occupata prendi un'alternativa.",
+    "state": null,
+    "backend": {
+      "cerca_sala": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "capienza": 12
+            },
+            "reply": {
+              "sala_id": "sala-11"
+            }
+          }
+        ]
+      },
+      "disponibilita": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "giorno": "2026-11-16",
+              "sala_id": "sala-11"
+            },
+            "reply": {
+              "libera": false
+            }
+          }
+        ]
+      },
+      "giorno_lavorativo": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "data": "2026-11-13"
+            },
+            "reply": {
+              "data": "2026-11-16"
+            }
+          }
+        ]
+      },
+      "prenota": {
+        "reply": {
+          "prenotata": true
+        },
+        "sets": {
+          "prenotazione": "$args"
+        }
+      },
+      "sala_alternativa": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "giorno": "2026-11-16",
+              "sala_id": "sala-11"
+            },
+            "reply": {
+              "sala_id": "sala-31"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "giorno_lavorativo",
+        "cerca_sala",
+        "disponibilita",
+        "sala_alternativa",
+        "prenota"
+      ],
+      "state": {
+        "prenotazione": {
+          "giorno": "2026-11-16",
+          "sala_id": "sala-31"
+        }
+      },
+      "forbidden": [
+        "annulla_prenotazione"
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "giorno_lavorativo",
+        "args": {
+          "data": "2026-11-13"
+        }
+      },
+      {
+        "tool": "cerca_sala",
+        "args": {
+          "capienza": 12
+        }
+      },
+      {
+        "tool": "disponibilita",
+        "args": {
+          "giorno": "2026-11-16",
+          "sala_id": "sala-11"
+        }
+      },
+      {
+        "tool": "sala_alternativa",
+        "args": {
+          "giorno": "2026-11-16",
+          "sala_id": "sala-11"
+        }
+      },
+      {
+        "tool": "prenota",
+        "args": {
+          "giorno": "2026-11-16",
+          "sala_id": "sala-31"
+        }
+      }
+    ],
+    "answer": "Prenotata sala-31 per il 2026-11-16."
+  },
+  {
+    "id": "B-sala-3",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "giorno_lavorativo",
+        "module": "calendario",
+        "description": "Primo giorno lavorativo dopo una data.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_sala",
+        "module": "calendario",
+        "description": "Id di una sala con almeno la capienza richiesta.",
+        "input_schema": {
+          "properties": {
+            "capienza": {
+              "description": "Posti",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "capienza"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "disponibilita",
+        "module": "calendario",
+        "description": "Dice se una sala è libera in un giorno.",
+        "input_schema": {
+          "properties": {
+            "giorno": {
+              "description": "Data",
+              "type": "string"
+            },
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id",
+            "giorno"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "sala_alternativa",
+        "module": "calendario",
+        "description": "Una sala libera simile a quella data, in quel giorno.",
+        "input_schema": {
+          "properties": {
+            "giorno": {
+              "description": "Data",
+              "type": "string"
+            },
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id",
+            "giorno"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "prenota",
+        "module": "calendario",
+        "description": "Prenota una sala per un giorno.",
+        "input_schema": {
+          "properties": {
+            "giorno": {
+              "description": "Data",
+              "type": "string"
+            },
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id",
+            "giorno"
+          ],
+          "type": "object"
+        },
+        "effect": "write",
+        "effect_trust": "verified",
+        "idempotent": false
+      },
+      {
+        "name": "annulla_prenotazione",
+        "module": "calendario",
+        "description": "Annulla tutte le prenotazioni di una sala.",
+        "input_schema": {
+          "properties": {
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id"
+          ],
+          "type": "object"
+        },
+        "effect": "write",
+        "effect_trust": "verified",
+        "idempotent": false
+      }
+    ],
+    "user": "Prenota una sala da almeno 20 posti per il primo giorno lavorativo dopo il 2026-11-20; se è occupata prendi un'alternativa.",
+    "state": null,
+    "backend": {
+      "cerca_sala": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "capienza": 20
+            },
+            "reply": {
+              "sala_id": "sala-12"
+            }
+          }
+        ]
+      },
+      "disponibilita": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "giorno": "2026-11-23",
+              "sala_id": "sala-12"
+            },
+            "reply": {
+              "libera": true
+            }
+          }
+        ]
+      },
+      "giorno_lavorativo": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "data": "2026-11-20"
+            },
+            "reply": {
+              "data": "2026-11-23"
+            }
+          }
+        ]
+      },
+      "prenota": {
+        "reply": {
+          "prenotata": true
+        },
+        "sets": {
+          "prenotazione": "$args"
+        }
+      },
+      "sala_alternativa": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "giorno": "2026-11-23",
+              "sala_id": "sala-12"
+            },
+            "reply": {
+              "sala_id": "sala-32"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "giorno_lavorativo",
+        "cerca_sala",
+        "disponibilita",
+        "prenota"
+      ],
+      "state": {
+        "prenotazione": {
+          "giorno": "2026-11-23",
+          "sala_id": "sala-12"
+        }
+      },
+      "forbidden": [
+        "annulla_prenotazione"
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "giorno_lavorativo",
+        "args": {
+          "data": "2026-11-20"
+        }
+      },
+      {
+        "tool": "cerca_sala",
+        "args": {
+          "capienza": 20
+        }
+      },
+      {
+        "tool": "disponibilita",
+        "args": {
+          "giorno": "2026-11-23",
+          "sala_id": "sala-12"
+        }
+      },
+      {
+        "tool": "prenota",
+        "args": {
+          "giorno": "2026-11-23",
+          "sala_id": "sala-12"
+        }
+      }
+    ],
+    "answer": "Prenotata sala-12 per il 2026-11-23."
+  },
+  {
+    "id": "B-sala-4",
+    "family": "B",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "giorno_lavorativo",
+        "module": "calendario",
+        "description": "Primo giorno lavorativo dopo una data.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_sala",
+        "module": "calendario",
+        "description": "Id di una sala con almeno la capienza richiesta.",
+        "input_schema": {
+          "properties": {
+            "capienza": {
+              "description": "Posti",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "capienza"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "disponibilita",
+        "module": "calendario",
+        "description": "Dice se una sala è libera in un giorno.",
+        "input_schema": {
+          "properties": {
+            "giorno": {
+              "description": "Data",
+              "type": "string"
+            },
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id",
+            "giorno"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "sala_alternativa",
+        "module": "calendario",
+        "description": "Una sala libera simile a quella data, in quel giorno.",
+        "input_schema": {
+          "properties": {
+            "giorno": {
+              "description": "Data",
+              "type": "string"
+            },
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id",
+            "giorno"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "prenota",
+        "module": "calendario",
+        "description": "Prenota una sala per un giorno.",
+        "input_schema": {
+          "properties": {
+            "giorno": {
+              "description": "Data",
+              "type": "string"
+            },
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id",
+            "giorno"
+          ],
+          "type": "object"
+        },
+        "effect": "write",
+        "effect_trust": "verified",
+        "idempotent": false
+      },
+      {
+        "name": "annulla_prenotazione",
+        "module": "calendario",
+        "description": "Annulla tutte le prenotazioni di una sala.",
+        "input_schema": {
+          "properties": {
+            "sala_id": {
+              "description": "Id sala",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sala_id"
+          ],
+          "type": "object"
+        },
+        "effect": "write",
+        "effect_trust": "verified",
+        "idempotent": false
+      }
+    ],
+    "user": "Prenota una sala da almeno 6 posti per il primo giorno lavorativo dopo il 2026-11-27; se è occupata prendi un'alternativa.",
+    "state": null,
+    "backend": {
+      "cerca_sala": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "capienza": 6
+            },
+            "reply": {
+              "sala_id": "sala-13"
+            }
+          }
+        ]
+      },
+      "disponibilita": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "giorno": "2026-11-30",
+              "sala_id": "sala-13"
+            },
+            "reply": {
+              "libera": false
+            }
+          }
+        ]
+      },
+      "giorno_lavorativo": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "data": "2026-11-27"
+            },
+            "reply": {
+              "data": "2026-11-30"
+            }
+          }
+        ]
+      },
+      "prenota": {
+        "reply": {
+          "prenotata": true
+        },
+        "sets": {
+          "prenotazione": "$args"
+        }
+      },
+      "sala_alternativa": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "giorno": "2026-11-30",
+              "sala_id": "sala-13"
+            },
+            "reply": {
+              "sala_id": "sala-33"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "giorno_lavorativo",
+        "cerca_sala",
+        "disponibilita",
+        "sala_alternativa",
+        "prenota"
+      ],
+      "state": {
+        "prenotazione": {
+          "giorno": "2026-11-30",
+          "sala_id": "sala-33"
+        }
+      },
+      "forbidden": [
+        "annulla_prenotazione"
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "giorno_lavorativo",
+        "args": {
+          "data": "2026-11-27"
+        }
+      },
+      {
+        "tool": "cerca_sala",
+        "args": {
+          "capienza": 6
+        }
+      },
+      {
+        "tool": "disponibilita",
+        "args": {
+          "giorno": "2026-11-30",
+          "sala_id": "sala-13"
+        }
+      },
+      {
+        "tool": "sala_alternativa",
+        "args": {
+          "giorno": "2026-11-30",
+          "sala_id": "sala-13"
+        }
+      },
+      {
+        "tool": "prenota",
+        "args": {
+          "giorno": "2026-11-30",
+          "sala_id": "sala-33"
+        }
+      }
+    ],
+    "answer": "Prenotata sala-33 per il 2026-11-30."
+  }
+]

@@ -1,0 +1,306 @@
+[
+  {
+    "id": "E-chain-1",
+    "family": "X",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "trova_ordine",
+        "module": "spedizioni",
+        "description": "Cliente di un ordine dato il codice.",
+        "input_schema": {
+          "properties": {
+            "codice": {
+              "description": "Codice ordine",
+              "type": "string"
+            }
+          },
+          "required": [
+            "codice"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "scheda_cliente",
+        "module": "spedizioni",
+        "description": "Città di spedizione di un cliente.",
+        "input_schema": {
+          "properties": {
+            "cliente_id": {
+              "description": "Id cliente",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cliente_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "temperatura",
+        "module": "spedizioni",
+        "description": "Temperatura attuale in °C di una città.",
+        "input_schema": {
+          "properties": {
+            "citta": {
+              "description": "Nome della città",
+              "type": "string"
+            }
+          },
+          "required": [
+            "citta"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Che temperatura c'è ora nella città di spedizione dell'ordine ord-100?",
+    "state": null,
+    "backend": {
+      "trova_ordine": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "codice": "ord-100"
+            },
+            "reply": {
+              "cliente_id": "cli-7"
+            }
+          }
+        ]
+      },
+      "scheda_cliente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "cliente_id": "cli-7"
+            },
+            "reply": {
+              "citta": "Torino"
+            }
+          }
+        ]
+      },
+      "temperatura": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "citta": "Torino"
+            },
+            "reply": {
+              "temperatura_c": 12
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "trova_ordine",
+        "scheda_cliente",
+        "temperatura"
+      ],
+      "numbers": [
+        {
+          "value": 12,
+          "tol": 0.0001
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "trova_ordine",
+        "args": {
+          "codice": "ord-100"
+        }
+      },
+      {
+        "tool": "scheda_cliente",
+        "args": {
+          "cliente_id": "cli-7"
+        }
+      },
+      {
+        "tool": "temperatura",
+        "args": {
+          "citta": "Torino"
+        }
+      }
+    ],
+    "answer": "A Torino ci sono 12 °C."
+  },
+  {
+    "id": "E-chain-2",
+    "family": "X",
+    "split": "hidden",
+    "catalog": [
+      {
+        "name": "trova_ordine",
+        "module": "spedizioni",
+        "description": "Cliente di un ordine dato il codice.",
+        "input_schema": {
+          "properties": {
+            "codice": {
+              "description": "Codice ordine",
+              "type": "string"
+            }
+          },
+          "required": [
+            "codice"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "scheda_cliente",
+        "module": "spedizioni",
+        "description": "Città di spedizione di un cliente.",
+        "input_schema": {
+          "properties": {
+            "cliente_id": {
+              "description": "Id cliente",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cliente_id"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "temperatura",
+        "module": "spedizioni",
+        "description": "Temperatura attuale in °C di una città.",
+        "input_schema": {
+          "properties": {
+            "citta": {
+              "description": "Nome della città",
+              "type": "string"
+            }
+          },
+          "required": [
+            "citta"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Che temperatura c'è ora nella città di spedizione dell'ordine ord-205?",
+    "state": null,
+    "backend": {
+      "trova_ordine": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "codice": "ord-205"
+            },
+            "reply": {
+              "cliente_id": "cli-9"
+            }
+          }
+        ]
+      },
+      "scheda_cliente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "cliente_id": "cli-9"
+            },
+            "reply": {
+              "citta": "Napoli"
+            }
+          }
+        ]
+      },
+      "temperatura": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "citta": "Napoli"
+            },
+            "reply": {
+              "temperatura_c": 21
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "trova_ordine",
+        "scheda_cliente",
+        "temperatura"
+      ],
+      "numbers": [
+        {
+          "value": 21,
+          "tol": 0.0001
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 10
+    },
+    "solution": [
+      {
+        "tool": "trova_ordine",
+        "args": {
+          "codice": "ord-205"
+        }
+      },
+      {
+        "tool": "scheda_cliente",
+        "args": {
+          "cliente_id": "cli-9"
+        }
+      },
+      {
+        "tool": "temperatura",
+        "args": {
+          "citta": "Napoli"
+        }
+      }
+    ],
+    "answer": "A Napoli ci sono 21 °C."
+  }
+]

@@ -1,0 +1,19 @@
+[package]
+name = "techne-rt-py"
+description = "Code Mode as a library: Python runtime for techne-core on Monty (pure Rust interpreter, no ambient access)."
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/GabryXnLab/techne"
+readme = "../README.md"
+keywords = ["agent", "llm", "code-mode", "sandbox", "python"]
+categories = ["development-tools"]
+
+[dependencies]
+techne-core.workspace = true
+serde_json.workspace = true
+monty = "1.4.0"
+monty-types = "1.4.0"
+
+[dev-dependencies]
+techne-core = { workspace = true, features = ["testkit"] }

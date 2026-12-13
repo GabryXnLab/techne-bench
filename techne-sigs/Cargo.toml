@@ -1,0 +1,14 @@
+[package]
+name = "techne-sigs"
+description = "Code Mode as a library: deterministic per-language signatures (TypeScript, Python, Rhai) and one-line index generated from generic tool specs."
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/GabryXnLab/techne"
+readme = "../README.md"
+keywords = ["agent", "llm", "code-mode", "signatures", "tools"]
+categories = ["development-tools"]
+
+[dependencies]
+techne-core.workspace = true
+serde_json.workspace = true

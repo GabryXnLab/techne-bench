@@ -1,0 +1,33 @@
+[package]
+name = "techne-compile"
+description = "Code Mode as a library: compiles the programs an agent writes (a TypeScript subset, later Python) into one IR of tool calls and values, for static checks against tool specs, data flow and provenance before running."
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/GabryXnLab/techne"
+readme = "../README.md"
+keywords = ["agent", "llm", "code-mode", "compiler", "typescript"]
+categories = ["development-tools", "compilers"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+techne-core.workspace = true
+oxc_allocator = "=0.157.0"
+oxc_ast = "=0.157.0"
+oxc_parser = "=0.157.0"
+oxc_span = "=0.157.0"
+ruff_python_ast = "=0.0.14"
+ruff_python_parser = "=0.0.14"
+ruff_text_size = "=0.0.14"
+
+
+[dev-dependencies]
+techne-core = { workspace = true, features = ["testkit"] }
+techne-rt-ts.workspace = true
+divan.workspace = true
+
+[[bench]]
+name = "esecutore"
+path = "benches/esecutore/main.rs"
+harness = false

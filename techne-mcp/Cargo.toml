@@ -1,0 +1,32 @@
+[package]
+name = "techne-mcp"
+description = "Code Mode as a library: an MCP stdio server that loads a tool registry from tools.json (external commands or upstream MCP servers) and exposes cerca, firme and esegui to any client, Rust or not."
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/GabryXnLab/techne"
+readme = "../README.md"
+keywords = ["agent", "llm", "code-mode", "mcp", "tools"]
+categories = ["development-tools"]
+
+[features]
+default = ["rhai", "typescript", "python"]
+rhai = ["dep:techne-rt-rhai"]
+typescript = ["dep:techne-rt-ts"]
+python = ["dep:techne-rt-py"]
+
+[dependencies]
+techne-core.workspace = true
+techne-sigs.workspace = true
+techne-rt-rhai = { workspace = true, optional = true }
+techne-rt-ts = { workspace = true, optional = true }
+techne-rt-py = { workspace = true, optional = true }
+rmcp = { version = "3.8", features = ["server", "client", "transport-io", "transport-child-process"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+anyhow.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

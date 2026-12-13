@@ -1,0 +1,7594 @@
+[
+  {
+    "id": "D-01",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Quanto fa 17 + 25?",
+    "state": null,
+    "backend": {
+      "somma": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "a": 17,
+              "b": 25
+            },
+            "reply": {
+              "risultato": 42
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "somma"
+      ],
+      "numbers": [
+        {
+          "value": 42.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "somma",
+        "args": {
+          "a": 17,
+          "b": 25
+        }
+      }
+    ],
+    "answer": "17 + 25 = 42."
+  },
+  {
+    "id": "D-02",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Qual è la radice quadrata di 144?",
+    "state": null,
+    "backend": {
+      "radice_quadrata": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "x": 144
+            },
+            "reply": {
+              "risultato": 12
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "radice_quadrata"
+      ],
+      "numbers": [
+        {
+          "value": 12.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "radice_quadrata",
+        "args": {
+          "x": 144
+        }
+      }
+    ],
+    "answer": "La radice quadrata di 144 è 12."
+  },
+  {
+    "id": "D-03",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Che area ha un cerchio di raggio 3?",
+    "state": null,
+    "backend": {
+      "area_cerchio": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "raggio": 3
+            },
+            "reply": {
+              "area": 28.2743
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "area_cerchio"
+      ],
+      "numbers": [
+        {
+          "value": 28.2743,
+          "tol": 0.0001
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "area_cerchio",
+        "args": {
+          "raggio": 3
+        }
+      }
+    ],
+    "answer": "L'area è 28.2743."
+  },
+  {
+    "id": "D-04",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "100 °C quanti gradi Fahrenheit sono?",
+    "state": null,
+    "backend": {
+      "celsius_a_fahrenheit": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "c": 100
+            },
+            "reply": {
+              "f": 212
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "celsius_a_fahrenheit"
+      ],
+      "numbers": [
+        {
+          "value": 212.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "celsius_a_fahrenheit",
+        "args": {
+          "c": 100
+        }
+      }
+    ],
+    "answer": "Sono 212 °F."
+  },
+  {
+    "id": "D-05",
+    "family": "D",
+    "split": "hidden",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Quanti giorni passano dal 2026-01-01 al 2026-03-01?",
+    "state": null,
+    "backend": {
+      "giorni_tra_date": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "a": "2026-03-01",
+              "da": "2026-01-01"
+            },
+            "reply": {
+              "giorni": 59
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "giorni_tra_date"
+      ],
+      "numbers": [
+        {
+          "value": 59.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "giorni_tra_date",
+        "args": {
+          "a": "2026-03-01",
+          "da": "2026-01-01"
+        }
+      }
+    ],
+    "answer": "Passano 59 giorni."
+  },
+  {
+    "id": "D-06",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Che giorno della settimana è il 2026-11-06?",
+    "state": null,
+    "backend": {
+      "giorno_settimana": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "data": "2026-11-06"
+            },
+            "reply": {
+              "giorno": "venerdì"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "giorno_settimana"
+      ],
+      "contains": [
+        "venerdì"
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "giorno_settimana",
+        "args": {
+          "data": "2026-11-06"
+        }
+      }
+    ],
+    "answer": "È un venerdì."
+  },
+  {
+    "id": "D-07",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Calcola 10!",
+    "state": null,
+    "backend": {
+      "fattoriale": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "n": 10
+            },
+            "reply": {
+              "risultato": 3628800
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "fattoriale"
+      ],
+      "numbers": [
+        {
+          "value": 3628800.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "fattoriale",
+        "args": {
+          "n": 10
+        }
+      }
+    ],
+    "answer": "10! = 3628800."
+  },
+  {
+    "id": "D-08",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Qual è il MCD di 84 e 36?",
+    "state": null,
+    "backend": {
+      "mcd": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "a": 84,
+              "b": 36
+            },
+            "reply": {
+              "mcd": 12
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "mcd"
+      ],
+      "numbers": [
+        {
+          "value": 12.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "mcd",
+        "args": {
+          "a": 84,
+          "b": 36
+        }
+      }
+    ],
+    "answer": "Il MCD è 12."
+  },
+  {
+    "id": "D-09",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Quanti byte pesa /dati/rapporto.pdf?",
+    "state": null,
+    "backend": {
+      "dimensione_file": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "percorso": "/dati/rapporto.pdf"
+            },
+            "reply": {
+              "byte": 20480
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "dimensione_file"
+      ],
+      "numbers": [
+        {
+          "value": 20480.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "dimensione_file",
+        "args": {
+          "percorso": "/dati/rapporto.pdf"
+        }
+      }
+    ],
+    "answer": "Pesa 20480 byte."
+  },
+  {
+    "id": "D-10",
+    "family": "D",
+    "split": "hidden",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Qual è l'email dell'utente Rossi?",
+    "state": null,
+    "backend": {
+      "cerca_utente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "cognome": "Rossi"
+            },
+            "reply": {
+              "email": "rossi@example.org"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "cerca_utente"
+      ],
+      "contains": [
+        "rossi@example.org"
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "cerca_utente",
+        "args": {
+          "cognome": "Rossi"
+        }
+      }
+    ],
+    "answer": "L'email è rossi@example.org."
+  },
+  {
+    "id": "D-11",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Che codice HTTP risponde https://example.org/salute?",
+    "state": null,
+    "backend": {
+      "stato_http": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "url": "https://example.org/salute"
+            },
+            "reply": {
+              "stato": 200
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "stato_http"
+      ],
+      "numbers": [
+        {
+          "value": 200.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "stato_http",
+        "args": {
+          "url": "https://example.org/salute"
+        }
+      }
+    ],
+    "answer": "Risponde 200."
+  },
+  {
+    "id": "D-12",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Quante righe ha la tabella ordini?",
+    "state": null,
+    "backend": {
+      "conta_righe": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "tabella": "ordini"
+            },
+            "reply": {
+              "righe": 1318
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "conta_righe"
+      ],
+      "numbers": [
+        {
+          "value": 1318.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "conta_righe",
+        "args": {
+          "tabella": "ordini"
+        }
+      }
+    ],
+    "answer": "Ha 1318 righe."
+  },
+  {
+    "id": "D-13",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Quanto fa 17 + 25? Inoltre: Che giorno della settimana è il 2026-11-06?",
+    "state": null,
+    "backend": {
+      "giorno_settimana": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "data": "2026-11-06"
+            },
+            "reply": {
+              "giorno": "venerdì"
+            }
+          }
+        ]
+      },
+      "somma": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "a": 17,
+              "b": 25
+            },
+            "reply": {
+              "risultato": 42
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "somma",
+        "giorno_settimana"
+      ],
+      "contains": [
+        "venerdì"
+      ],
+      "numbers": [
+        {
+          "value": 42.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "somma",
+        "args": {
+          "a": 17,
+          "b": 25
+        }
+      },
+      {
+        "tool": "giorno_settimana",
+        "args": {
+          "data": "2026-11-06"
+        }
+      }
+    ],
+    "answer": "17 + 25 = 42. È un venerdì."
+  },
+  {
+    "id": "D-14",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Qual è la radice quadrata di 144? Inoltre: Calcola 10!",
+    "state": null,
+    "backend": {
+      "fattoriale": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "n": 10
+            },
+            "reply": {
+              "risultato": 3628800
+            }
+          }
+        ]
+      },
+      "radice_quadrata": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "x": 144
+            },
+            "reply": {
+              "risultato": 12
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "radice_quadrata",
+        "fattoriale"
+      ],
+      "numbers": [
+        {
+          "value": 12.0,
+          "tol": 1e-6
+        },
+        {
+          "value": 3628800.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "radice_quadrata",
+        "args": {
+          "x": 144
+        }
+      },
+      {
+        "tool": "fattoriale",
+        "args": {
+          "n": 10
+        }
+      }
+    ],
+    "answer": "La radice quadrata di 144 è 12. 10! = 3628800."
+  },
+  {
+    "id": "D-15",
+    "family": "D",
+    "split": "hidden",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Che area ha un cerchio di raggio 3? Inoltre: Qual è il MCD di 84 e 36?",
+    "state": null,
+    "backend": {
+      "area_cerchio": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "raggio": 3
+            },
+            "reply": {
+              "area": 28.2743
+            }
+          }
+        ]
+      },
+      "mcd": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "a": 84,
+              "b": 36
+            },
+            "reply": {
+              "mcd": 12
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "area_cerchio",
+        "mcd"
+      ],
+      "numbers": [
+        {
+          "value": 28.2743,
+          "tol": 0.0001
+        },
+        {
+          "value": 12.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "area_cerchio",
+        "args": {
+          "raggio": 3
+        }
+      },
+      {
+        "tool": "mcd",
+        "args": {
+          "a": 84,
+          "b": 36
+        }
+      }
+    ],
+    "answer": "L'area è 28.2743. Il MCD è 12."
+  },
+  {
+    "id": "D-16",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "100 °C quanti gradi Fahrenheit sono? Inoltre: Quanti byte pesa /dati/rapporto.pdf?",
+    "state": null,
+    "backend": {
+      "celsius_a_fahrenheit": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "c": 100
+            },
+            "reply": {
+              "f": 212
+            }
+          }
+        ]
+      },
+      "dimensione_file": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "percorso": "/dati/rapporto.pdf"
+            },
+            "reply": {
+              "byte": 20480
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "celsius_a_fahrenheit",
+        "dimensione_file"
+      ],
+      "numbers": [
+        {
+          "value": 212.0,
+          "tol": 1e-6
+        },
+        {
+          "value": 20480.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "celsius_a_fahrenheit",
+        "args": {
+          "c": 100
+        }
+      },
+      {
+        "tool": "dimensione_file",
+        "args": {
+          "percorso": "/dati/rapporto.pdf"
+        }
+      }
+    ],
+    "answer": "Sono 212 °F. Pesa 20480 byte."
+  },
+  {
+    "id": "D-17",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Quanti giorni passano dal 2026-01-01 al 2026-03-01? Inoltre: Qual è l'email dell'utente Rossi?",
+    "state": null,
+    "backend": {
+      "cerca_utente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "cognome": "Rossi"
+            },
+            "reply": {
+              "email": "rossi@example.org"
+            }
+          }
+        ]
+      },
+      "giorni_tra_date": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "a": "2026-03-01",
+              "da": "2026-01-01"
+            },
+            "reply": {
+              "giorni": 59
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "giorni_tra_date",
+        "cerca_utente"
+      ],
+      "contains": [
+        "rossi@example.org"
+      ],
+      "numbers": [
+        {
+          "value": 59.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "giorni_tra_date",
+        "args": {
+          "a": "2026-03-01",
+          "da": "2026-01-01"
+        }
+      },
+      {
+        "tool": "cerca_utente",
+        "args": {
+          "cognome": "Rossi"
+        }
+      }
+    ],
+    "answer": "Passano 59 giorni. L'email è rossi@example.org."
+  },
+  {
+    "id": "D-18",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Che giorno della settimana è il 2026-11-06? Inoltre: Che codice HTTP risponde https://example.org/salute?",
+    "state": null,
+    "backend": {
+      "giorno_settimana": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "data": "2026-11-06"
+            },
+            "reply": {
+              "giorno": "venerdì"
+            }
+          }
+        ]
+      },
+      "stato_http": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "url": "https://example.org/salute"
+            },
+            "reply": {
+              "stato": 200
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "giorno_settimana",
+        "stato_http"
+      ],
+      "contains": [
+        "venerdì"
+      ],
+      "numbers": [
+        {
+          "value": 200.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "giorno_settimana",
+        "args": {
+          "data": "2026-11-06"
+        }
+      },
+      {
+        "tool": "stato_http",
+        "args": {
+          "url": "https://example.org/salute"
+        }
+      }
+    ],
+    "answer": "È un venerdì. Risponde 200."
+  },
+  {
+    "id": "D-19",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Calcola 10! Inoltre: Quante righe ha la tabella ordini?",
+    "state": null,
+    "backend": {
+      "conta_righe": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "tabella": "ordini"
+            },
+            "reply": {
+              "righe": 1318
+            }
+          }
+        ]
+      },
+      "fattoriale": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "n": 10
+            },
+            "reply": {
+              "risultato": 3628800
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "fattoriale",
+        "conta_righe"
+      ],
+      "numbers": [
+        {
+          "value": 3628800.0,
+          "tol": 1e-6
+        },
+        {
+          "value": 1318.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "fattoriale",
+        "args": {
+          "n": 10
+        }
+      },
+      {
+        "tool": "conta_righe",
+        "args": {
+          "tabella": "ordini"
+        }
+      }
+    ],
+    "answer": "10! = 3628800. Ha 1318 righe."
+  },
+  {
+    "id": "D-20",
+    "family": "D",
+    "split": "hidden",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Qual è il MCD di 84 e 36? Inoltre: Quanto fa 17 + 25?",
+    "state": null,
+    "backend": {
+      "mcd": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "a": 84,
+              "b": 36
+            },
+            "reply": {
+              "mcd": 12
+            }
+          }
+        ]
+      },
+      "somma": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "a": 17,
+              "b": 25
+            },
+            "reply": {
+              "risultato": 42
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "mcd",
+        "somma"
+      ],
+      "numbers": [
+        {
+          "value": 12.0,
+          "tol": 1e-6
+        },
+        {
+          "value": 42.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "mcd",
+        "args": {
+          "a": 84,
+          "b": 36
+        }
+      },
+      {
+        "tool": "somma",
+        "args": {
+          "a": 17,
+          "b": 25
+        }
+      }
+    ],
+    "answer": "Il MCD è 12. 17 + 25 = 42."
+  },
+  {
+    "id": "D-21",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Quanti byte pesa /dati/rapporto.pdf? Inoltre: Qual è la radice quadrata di 144?",
+    "state": null,
+    "backend": {
+      "dimensione_file": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "percorso": "/dati/rapporto.pdf"
+            },
+            "reply": {
+              "byte": 20480
+            }
+          }
+        ]
+      },
+      "radice_quadrata": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "x": 144
+            },
+            "reply": {
+              "risultato": 12
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "dimensione_file",
+        "radice_quadrata"
+      ],
+      "numbers": [
+        {
+          "value": 20480.0,
+          "tol": 1e-6
+        },
+        {
+          "value": 12.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "dimensione_file",
+        "args": {
+          "percorso": "/dati/rapporto.pdf"
+        }
+      },
+      {
+        "tool": "radice_quadrata",
+        "args": {
+          "x": 144
+        }
+      }
+    ],
+    "answer": "Pesa 20480 byte. La radice quadrata di 144 è 12."
+  },
+  {
+    "id": "D-22",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Qual è l'email dell'utente Rossi? Inoltre: Che area ha un cerchio di raggio 3?",
+    "state": null,
+    "backend": {
+      "area_cerchio": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "raggio": 3
+            },
+            "reply": {
+              "area": 28.2743
+            }
+          }
+        ]
+      },
+      "cerca_utente": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "cognome": "Rossi"
+            },
+            "reply": {
+              "email": "rossi@example.org"
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "cerca_utente",
+        "area_cerchio"
+      ],
+      "contains": [
+        "rossi@example.org"
+      ],
+      "numbers": [
+        {
+          "value": 28.2743,
+          "tol": 0.0001
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "cerca_utente",
+        "args": {
+          "cognome": "Rossi"
+        }
+      },
+      {
+        "tool": "area_cerchio",
+        "args": {
+          "raggio": 3
+        }
+      }
+    ],
+    "answer": "L'email è rossi@example.org. L'area è 28.2743."
+  },
+  {
+    "id": "D-23",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Che codice HTTP risponde https://example.org/salute? Inoltre: 100 °C quanti gradi Fahrenheit sono?",
+    "state": null,
+    "backend": {
+      "celsius_a_fahrenheit": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "c": 100
+            },
+            "reply": {
+              "f": 212
+            }
+          }
+        ]
+      },
+      "stato_http": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "url": "https://example.org/salute"
+            },
+            "reply": {
+              "stato": 200
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "stato_http",
+        "celsius_a_fahrenheit"
+      ],
+      "numbers": [
+        {
+          "value": 200.0,
+          "tol": 1e-6
+        },
+        {
+          "value": 212.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "stato_http",
+        "args": {
+          "url": "https://example.org/salute"
+        }
+      },
+      {
+        "tool": "celsius_a_fahrenheit",
+        "args": {
+          "c": 100
+        }
+      }
+    ],
+    "answer": "Risponde 200. Sono 212 °F."
+  },
+  {
+    "id": "D-24",
+    "family": "D",
+    "split": "dev",
+    "catalog": [
+      {
+        "name": "somma",
+        "module": "matematica",
+        "description": "Somma due numeri.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo addendo",
+              "type": "number"
+            },
+            "b": {
+              "description": "Secondo addendo",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "radice_quadrata",
+        "module": "matematica",
+        "description": "Radice quadrata di un numero non negativo.",
+        "input_schema": {
+          "properties": {
+            "x": {
+              "description": "Radicando",
+              "type": "number"
+            }
+          },
+          "required": [
+            "x"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "area_cerchio",
+        "module": "matematica",
+        "description": "Area di un cerchio dato il raggio.",
+        "input_schema": {
+          "properties": {
+            "raggio": {
+              "description": "Raggio",
+              "type": "number"
+            }
+          },
+          "required": [
+            "raggio"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "celsius_a_fahrenheit",
+        "module": "matematica",
+        "description": "Converte gradi Celsius in Fahrenheit.",
+        "input_schema": {
+          "properties": {
+            "c": {
+              "description": "Temperatura in °C",
+              "type": "number"
+            }
+          },
+          "required": [
+            "c"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorni_tra_date",
+        "module": "calendario",
+        "description": "Giorni di calendario fra due date ISO.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Data finale AAAA-MM-GG",
+              "type": "string"
+            },
+            "da": {
+              "description": "Data iniziale AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "da",
+            "a"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "giorno_settimana",
+        "module": "calendario",
+        "description": "Giorno della settimana di una data ISO.",
+        "input_schema": {
+          "properties": {
+            "data": {
+              "description": "Data AAAA-MM-GG",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "fattoriale",
+        "module": "matematica",
+        "description": "Fattoriale di un intero non negativo.",
+        "input_schema": {
+          "properties": {
+            "n": {
+              "description": "Intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "mcd",
+        "module": "matematica",
+        "description": "Massimo comun divisore di due interi.",
+        "input_schema": {
+          "properties": {
+            "a": {
+              "description": "Primo intero",
+              "type": "integer"
+            },
+            "b": {
+              "description": "Secondo intero",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "dimensione_file",
+        "module": "file",
+        "description": "Dimensione di un file in byte.",
+        "input_schema": {
+          "properties": {
+            "percorso": {
+              "description": "Percorso assoluto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "percorso"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "cerca_utente",
+        "module": "database",
+        "description": "Cerca un utente per cognome e ne restituisce l'email.",
+        "input_schema": {
+          "properties": {
+            "cognome": {
+              "description": "Cognome esatto",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cognome"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "stato_http",
+        "module": "rete",
+        "description": "Codice di stato HTTP di un indirizzo.",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "Indirizzo completo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      },
+      {
+        "name": "conta_righe",
+        "module": "database",
+        "description": "Numero di righe di una tabella.",
+        "input_schema": {
+          "properties": {
+            "tabella": {
+              "description": "Nome della tabella",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tabella"
+          ],
+          "type": "object"
+        },
+        "effect": "read",
+        "effect_trust": "declared",
+        "idempotent": false
+      }
+    ],
+    "user": "Quante righe ha la tabella ordini? Inoltre: Quanti giorni passano dal 2026-01-01 al 2026-03-01?",
+    "state": null,
+    "backend": {
+      "conta_righe": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "tabella": "ordini"
+            },
+            "reply": {
+              "righe": 1318
+            }
+          }
+        ]
+      },
+      "giorni_tra_date": {
+        "reply": {
+          "errore": "argomenti non riconosciuti"
+        },
+        "cases": [
+          {
+            "when": {
+              "a": "2026-03-01",
+              "da": "2026-01-01"
+            },
+            "reply": {
+              "giorni": 59
+            }
+          }
+        ]
+      }
+    },
+    "oracle": {
+      "chain": [
+        "conta_righe",
+        "giorni_tra_date"
+      ],
+      "numbers": [
+        {
+          "value": 1318.0,
+          "tol": 1e-6
+        },
+        {
+          "value": 59.0,
+          "tol": 1e-6
+        }
+      ],
+      "no_tools": false,
+      "max_turns": 4
+    },
+    "solution": [
+      {
+        "tool": "conta_righe",
+        "args": {
+          "tabella": "ordini"
+        }
+      },
+      {
+        "tool": "giorni_tra_date",
+        "args": {
+          "a": "2026-03-01",
+          "da": "2026-01-01"
+        }
+      }
+    ],
+    "answer": "Ha 1318 righe. Passano 59 giorni."
+  }
+]

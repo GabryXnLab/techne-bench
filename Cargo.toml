@@ -1,0 +1,30 @@
+# Radice del repo separato Techne. `scripts/split-techne.sh` (in Athena) lo copia come Cargo.toml dopo
+# aver filtrato la storia ai soli libs/techne-*; dentro Athena resta inerte perché il workspace è quello della root.
+# Va tenuto allineato a [workspace.package]/[workspace.dependencies] del Cargo.toml di Athena (stesse versioni).
+[workspace]
+resolver = "3"
+members = ["techne-core", "techne-sigs", "techne-rt-rhai", "techne-rt-ts", "techne-rt-py", "techne-mcp", "techne-bench", "techne-compile"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1.53.3", features = ["rt-multi-thread", "sync", "macros", "time"] }
+anyhow = "1"
+tempfile = "3.27.0"
+reqwest = { version = "0.13.5", default-features = false, features = ["stream", "rustls", "http2"] }
+divan = "=0.1.21"
+rhai = { version = "1.27.0", features = ["sync", "serde"] }
+techne-core = { path = "techne-core", version = "0.1.0" }
+techne-sigs = { path = "techne-sigs", version = "0.1.0" }
+techne-rt-rhai = { path = "techne-rt-rhai", version = "0.1.0" }
+techne-rt-ts = { path = "techne-rt-ts", version = "0.1.0" }
+techne-rt-py = { path = "techne-rt-py", version = "0.1.0" }
+techne-mcp = { path = "techne-mcp", version = "0.1.0" }
+techne-bench = { path = "techne-bench", version = "0.1.0" }
+techne-compile = { path = "techne-compile", version = "0.1.0" }

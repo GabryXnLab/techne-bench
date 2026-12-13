@@ -1,0 +1,35 @@
+[package]
+name = "techne-bench"
+description = "Code Mode as a library: a provider-agnostic benchmark of tool-using agents (native function calling, code mode per language, hybrid) with deterministic oracles on calls, text, numbers and final backend state."
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/GabryXnLab/techne"
+readme = "../README.md"
+keywords = ["agent", "llm", "code-mode", "benchmark", "tools"]
+categories = ["development-tools"]
+default-run = "techne-bench"
+
+[features]
+# Client HTTP OpenAI-compatibile: la libreria resta senza I/O di default.
+live = ["dep:reqwest"]
+# K3.8: adattatore AppWorld (ponte HTTP + binario `techne-appworld`); fuori da verify.sh.
+appworld = ["live"]
+
+[[bin]]
+name = "techne-appworld"
+path = "src/bin/appworld.rs"
+required-features = ["appworld"]
+
+[dependencies]
+reqwest = { workspace = true, features = ["blocking", "json"], optional = true }
+techne-core.workspace = true
+techne-sigs.workspace = true
+techne-rt-rhai.workspace = true
+techne-rt-ts.workspace = true
+techne-compile.workspace = true
+techne-rt-py.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true

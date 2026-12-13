@@ -1,0 +1,19 @@
+[package]
+name = "techne-core"
+description = "Code Mode as a library: an agent writes a short program that calls tools through a policy-checked host in a sandbox. Generic tool specs, gate, virtual file system, provenance of numbers, executor contract and conformance kit. No I/O, no clock."
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/GabryXnLab/techne"
+readme = "../README.md"
+keywords = ["agent", "llm", "code-mode", "sandbox", "tools"]
+categories = ["development-tools"]
+
+[features]
+# Kit di conformità pubblico: ogni esecutore, anche fuori da questo repo, lo usa nei suoi test.
+testkit = []
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

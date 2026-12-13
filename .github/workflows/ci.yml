@@ -1,0 +1,36 @@
+name: CI
+
+# Prova minima: guardia dei file pubblici, `cargo test` e l'esempio con la soluzione di riferimento (`--fake`).
+# Nessuna chiave, nessuna chiamata a modelli. Nel repo privato parte solo a mano (i minuti privati si pagano);
+# nel repo pubblico, su ogni push e PR, sui runner di GitHub.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guardia dei file pubblici
+        run: scripts/verifica-pubblico.sh
+      - name: Toolchain da rust-toolchain.toml
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo test
+        run: cargo test --workspace --locked
+      - name: Esempio con --fake (senza chiavi né rete verso modelli)
+        run: >
+          cargo run --locked -p techne-bench -- --fake --compiti techne-example/compiti
+          --famiglie X --tutti-gli-split --modi native,code:rhai
