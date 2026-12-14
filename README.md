@@ -19,7 +19,7 @@ for iterating and a held-out split for deciding, paired comparisons (exact McNem
 reported next to the positive ones.
 
 Built by directing AI coding agents; every claim below is backed by a test or a measurement in this repo (the few
-figures that come from a declared source outside it are marked as such).
+figures that come from a declared source outside it are marked as such). The method and its tools: [turncost](https://github.com/GabryXnLab/turncost).
 
 Developed in a private repository; this mirror receives one commit per sync. The CI workflow in `.github/workflows/ci.yml`
 **has never run on GitHub**: the repository was private and the workflow was written for the public mirror. Until it has
