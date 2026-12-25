@@ -3,6 +3,7 @@
 use crate::ir::{Arg, BinOp, Expr, Function, Lit, Place, Prop, PropKey, UnaryOp};
 use crate::prov_stmt::Cx;
 use crate::prov_val::Val;
+use crate::scan::{MAX_INLINE_DEPTH, MAX_INLININGS};
 use crate::prov::Origin;
 use techne_core::tokens;
 
@@ -56,7 +57,7 @@ impl<'a> Cx<'a> {
             }
             Expr::ToolCall { id, args, .. } => {
                 self.arg_vals(args);
-                Val { origins: vec![Origin::Tool { call: *id, path: Vec::new() }], lits: Vec::new() }
+                Val { origins: vec![Origin::Tool { call: *id, path: Vec::new() }], lits: Default::default() }
             }
             Expr::Call { callee, args, .. } => self.call(callee, args),
             Expr::New { args, .. } => {
@@ -218,9 +219,10 @@ impl<'a> Cx<'a> {
     pub(crate) fn inline(&mut self, name: &'a str, f: &'a Function, args: &'a [Arg]) -> Val {
         let per_arg = self.arg_vals(args);
         let all = Val::union(per_arg.clone());
-        if self.active.contains(&name) {
+        if self.active.contains(&name) || self.active.len() >= MAX_INLINE_DEPTH || self.inlined >= MAX_INLININGS {
             return Val::computed([all]);
         }
+        self.inlined += 1;
         self.active.push(name);
         self.fn_depth += 1;
         let spread = args.iter().any(|a| matches!(a, Arg::Spread(_)));

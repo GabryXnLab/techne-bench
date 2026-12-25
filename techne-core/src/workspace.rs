@@ -10,7 +10,9 @@ use serde::{Deserialize, Serialize};
 
 use crate::{Effect, Lang, ToolSpec, canonical_json};
 
+mod names;
 mod notes;
+use names::{FN_NAME_MAX, valid_fn_name};
 pub use notes::{Annotated, CARD_NOTE_TOKENS, CARD_NOTES, NOTE_MAX_CHARS, NewNote, Note, NoteError, NoteKind, NoteOrigin, NotePolicy, NoteState, NoteUsage, approx_tokens, kind_str, note_ref};
 
 /// Impronta stabile fra esecuzioni e macchine (FNV-1a 64): serve a deduplicare e a confrontare firme,
@@ -88,6 +90,9 @@ pub struct WorkFunction {
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum WorkspaceError {
+    /// Il nome rifiutato, tagliato poco oltre il tetto.
+    #[error("«{0}» non è un nome di funzione: lettere ASCII, cifre e _, non inizia con una cifra, al più {max} caratteri, non è una parola riservata della sua lingua", max = FN_NAME_MAX)]
+    BadName(String),
     #[error("«{0}» non esiste nello spazio di lavoro")]
     NotFound(String),
     #[error("una funzione dell'agente è solo in lettura: «{0}» dichiara un effetto diverso")]
@@ -115,6 +120,7 @@ pub struct Workspace {
     pub scope: String,
     /// Tetto delle funzioni promosse, perché l'indice resti corto.
     pub max_promoted: usize,
+    #[serde(deserialize_with = "loaded_functions")]
     functions: Vec<WorkFunction>,
     /// Note operative (D52), in `notes.rs`; assenti negli archivi di prima di K7.2.
     #[serde(default)]
@@ -123,6 +129,18 @@ pub struct Workspace {
     contaminated: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     last_session: Option<String>,
+}
+
+/// Un archivio salvato prima del controllo (o scritto a mano) può avere nomi che `draft` rifiuta. La funzione
+/// resta leggibile ma nasce obsoleta, quindi fuori da indice e preludio: rifiutare l'intero archivio
+/// farebbe perdere anche le funzioni buone e le note.
+fn loaded_functions<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Vec<WorkFunction>, D::Error> {
+    let mut functions = Vec::<WorkFunction>::deserialize(d)?;
+    for f in functions.iter_mut().filter(|f| !valid_fn_name(&f.spec.name, f.lang)) {
+        f.state = FnState::Obsolete;
+        f.obsolete_because = Some("il nome non è valido per la sua lingua".into());
+    }
+    Ok(functions)
 }
 
 impl Workspace {
@@ -144,6 +162,9 @@ impl Workspace {
 
     /// Salva una bozza. Il codice generato non eredita permessi: solo [`Effect::Read`].
     pub fn draft(&mut self, mut f: WorkFunction) -> Result<Drafted, WorkspaceError> {
+        if !valid_fn_name(&f.spec.name, f.lang) {
+            return Err(WorkspaceError::BadName(f.spec.name.chars().take(FN_NAME_MAX + 1).collect()));
+        }
         if f.spec.effect != Effect::Read {
             return Err(WorkspaceError::NotRead(f.spec.name));
         }

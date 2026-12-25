@@ -5,10 +5,15 @@
 //! dista meno di mezza unità dell'ultima cifra stampata (gli interi invece valgono per sé). Gli interi piccoli (|n| ≤ [`SMALL_INT`]) sono
 //! esenti: nei programmi sono contatori, indici ed etichette, e marcarli coprirebbe di rumore i veri.
 
+use std::collections::HashSet;
+
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 pub const SMALL_INT: f64 = 10.0;
+
+/// Tetto dei numeri elencati: l'elenco torna intero al modello, e il programma ne può stampare milioni.
+const MAX_UNVERIFIED: usize = 200;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Unverified {
@@ -98,17 +103,34 @@ pub fn matches(t: &Token<'_>, known: &[f64]) -> bool {
     known.iter().any(|&k| (t.value - k).abs() <= t.half_ulp + 1e-12 * k.abs().max(1.0))
 }
 
+/// Come [`matches`], con `known` ordinati: esiti e output sono grandi quanto il programma vuole, e qui si
+/// è già fuori dalla sua scadenza.
+fn matches_sorted(t: &Token<'_>, known: &[f64]) -> bool {
+    // Poco più larga della tolleranza di `matches`, che decide.
+    let w = t.half_ulp + 2e-12 * (t.value.abs() + t.half_ulp).max(1.0);
+    if !w.is_finite() {
+        return matches(t, known);
+    }
+    let from = known.partition_point(|&k| k < t.value - w);
+    known[from..].iter().take_while(|&&k| k <= t.value + w).any(|&k| matches(t, &[k]))
+}
+
 /// Numeri di `output` (stdout e valore finale) che non vengono né da `provenance` (esiti degli strumenti)
-/// né dai letterali del `program`, senza doppioni, nell'ordine in cui compaiono.
+/// né dai letterali del `program`, senza doppioni, nell'ordine in cui compaiono; al più i primi 200.
 pub fn find_unverified(output: &str, program: &str, provenance: &[f64]) -> Vec<Unverified> {
-    let literals: Vec<f64> = tokens(program).iter().map(|t| t.value).collect();
+    let mut known: Vec<f64> = tokens(program).iter().map(|t| t.value).chain(provenance.iter().copied()).collect();
+    known.sort_unstable_by(f64::total_cmp);
+    let mut seen = HashSet::new();
     let mut out: Vec<Unverified> = Vec::new();
     for t in tokens(output) {
         let small = t.value.fract() == 0.0 && t.value.abs() <= SMALL_INT;
-        if small || matches(&t, provenance) || matches(&t, &literals) || out.iter().any(|u| u.text == t.text) {
+        if small || matches_sorted(&t, &known) || !seen.insert(t.text) {
             continue;
         }
         out.push(Unverified { text: t.text.to_string(), value: t.value });
+        if out.len() == MAX_UNVERIFIED {
+            break;
+        }
     }
     out
 }
@@ -140,6 +162,22 @@ mod tests {
     fn identifiers_and_negatives() {
         assert_eq!(texts(&find_unverified("x2 = -42 e 3x vale 7.25", "", &[])), vec!["-42", "7.25"]);
         assert_eq!(texts(&find_unverified("-42 di nuovo -42", "", &[])), vec!["-42"]);
+    }
+
+    /// Il valore finale non ha tetto: l'elenco che torna al modello sì.
+    #[test]
+    fn a_huge_output_lists_a_bounded_number_of_unverified() {
+        let out: Vec<String> = (100..5100).map(|n| n.to_string()).collect();
+        let got = find_unverified(&out.join(" "), "", &[]);
+        assert_eq!(got.len(), MAX_UNVERIFIED);
+        assert_eq!(got[0].text, "100");
+    }
+
+    #[test]
+    fn unordered_provenance_keeps_the_tolerance() {
+        let prov = [900.0, -42.0, 1.0 / 3.0, 12345.678, 77.0];
+        assert!(find_unverified("12345.68 0.33 -42 900 77", "", &prov).is_empty());
+        assert_eq!(texts(&find_unverified("12345.69 0.34 -43", "", &prov)), vec!["12345.69", "0.34", "-43"]);
     }
 
     #[test]

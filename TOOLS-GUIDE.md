@@ -26,3 +26,72 @@ applicate ai campi di `ToolSpec`.
   `Write` ammesso esplicitamente dalla `Policy`.
 - **Catalogo piccolo.** Oltre qualche decina di strumenti gli stub nel prompt non convengono: usare la ricerca.
 - **Insieme di prova separato** da quello su cui si itera (`BENCH.md`).
+
+## Politica per dominio ed effetto
+
+`Gate::guarded(backend, &specs, access, …)` al posto di `Gate::new(backend, policy, …)`. Il dominio è `ToolSpec.module`;
+le `specs` sono quelle originali del registro. Cosa succede a una chiamata:
+
+| Livello | `Read` | `Propose` | `Write` diretta | `Write` in un programma |
+|---|---|---|---|---|
+| `off` (predefinito) | rifiutata | rifiutata | rifiutata | rifiutata |
+| `read` | eseguita | rifiutata | rifiutata | rifiutata |
+| `propose` | eseguita | proposta | proposta | proposta |
+| `write` | eseguita | proposta | eseguita se `Verified`, altrimenti proposta | **proposta** |
+
+Una scrittura in un programma non arriva mai a `ToolBackend::call`: passa da `ToolBackend::propose`, che di suo
+registra e basta (sostituirlo per dare un'anteprima, senza scrivere). Solo un `Propose` `Verified` esegue `call`, per
+calcolare la proposta. Con `Gate::new` resta il comportamento precedente: un `Write` ammesso dalla `Policy` si esegue, e
+uno declassato da `Policy::from_specs` arriva a `call`, dove è il cliente a non doverlo applicare.
+
+```json
+{"scopes": [
+  {"levels": {"fs": "write", "*": "read"},
+   "deny": [{"domain": "fs", "when": {"arg": "path", "is": {"path_under": ["/etc"]}}}],
+   "limits": {"*": {"calls_per_minute": 60}, "fs": {"writes_per_day": 20}}},
+  {"levels": {"fs": "propose"},
+   "require": [{"tool": "ssh_run", "match": {"arg": "host", "is": {"host": ["*.example.com"]}}}]}
+]}
+```
+
+- **Ambiti** dal più largo al più stretto (generale, cliente, sessione). Il livello lo dà il più stretto che lo dice;
+  `deny` e `require` si sommano; di ogni tetto vale il minore. Ciò che nessun ambito deve riaprire va in `deny`, non in
+  un livello `off`.
+- **`deny` vince sempre**, da qualunque ambito. **`require`**: l'argomento deve corrispondere, o la chiamata è rifiutata.
+- **Confronti**: `one_of` (interi esatti), `host` (`host`, `host:porta` o un URL con `schema://`), `path_under`, `command`
+  (prime parole, niente sintassi di shell).
+  Ciò che è ambiguo (`..`, `127.1`, `utente@host` o `host/x` senza schema, `sudo rm`, un argomento
+  dichiarato ma assente) è rifiutato da entrambe le regole.
+  Solo argomenti di primo livello, dichiarati ovunque lo schema lo consenta (rami, `$ref` locali); un `$ref` che non si
+  risolve o `patternProperties` contano come «forse dichiarato», quindi rifiutato se l'argomento manca. Link
+  simbolici, DNS e programmi che ne lanciano altri non si vedono.
+- **Tetti** per cliente e dominio, su finestre mobili di 60 secondi e 24 ore. Le scritture si contano quando si applicano,
+  non quando si propongono. L'orologio lo dà il cliente; `Meter::snapshot` va salvato, o il conto riparte a ogni avvio.
+- `DomainPolicy::dangling_rules(&specs)` elenca le regole che non toccano nessuno strumento: un nome scritto male è un
+  divieto che non vieta. Usarlo in un test.
+- Indice, firme e controllo statico vanno fatti con `access.effective_specs(&specs)`. In `techne-mcp`: `--politica` e
+  `--cliente`. Le chiamate dirette (native) passano da `access.decide(spec, args)`.
+
+**Approvare una proposta.** Dopo l'esecuzione `gate.take_sealed()` dà le `SealedProposal`, serializzabili: argomenti,
+anteprima, `numbers` (per ogni numero degli argomenti le chiamate che lo contengono e se è scritto nel programma;
+`computed()` = l'ha calcolato lo script, o è un intero da 2^53 in su, che non si può attribuire) e `hash`. Mostrare soprattutto i numeri calcolati. Dopo l'approvazione, in
+quest'ordine: il cliente ricontrolla il mondo di adesso, `access.authorize(&proposta, spec)` ricontrolla hash, politica e
+tetto, poi si applica. L'hash non ha chiave: prova che la proposta non è cambiata, non chi l'ha scritta. Che non sia
+applicata due volte lo garantisce il cliente.
+
+## Test del catalogo in un cliente
+
+```rust
+#[test]
+fn catalogo_completo() {
+    let escluse = [("app.quit", "chiude l'app: solo a mano")];
+    let mancanze = techne_core::coverage_gaps(&azioni(), &specs(), &escluse, |a| a.replace('.', "_"));
+    assert!(mancanze.is_empty(), "{mancanze:#?}");
+    let testi = techne_core::description_gaps(&specs());
+    assert!(testi.is_empty(), "{testi:#?}");
+}
+```
+
+`coverage_gaps`: ogni azione ha uno strumento o un'esclusione motivata, e nessuna esclusione è superata.
+`description_gaps`: descrizione di strumento e parametri (anche annidati), nomi doppi, esempi quando i parametri sono
+complessi (annidati, alternative, `$ref`, `pattern`/`format`, più di quattro) e coerenti con lo schema.

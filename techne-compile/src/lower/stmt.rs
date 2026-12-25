@@ -197,6 +197,15 @@ impl Lower<'_> {
                 return None;
             }
         };
+        if v.kind == VariableDeclarationKind::Var {
+            let mut names = HashSet::new();
+            v.declarations.iter().for_each(|d| binding_names(&d.id, &mut names));
+            // Un `var` di blocco è della funzione: nell'IR nascerebbe una variabile nuova che copre la prima.
+            let outer = &self.scopes[..self.scopes.len().saturating_sub(1)];
+            if names.iter().any(|n| outer.iter().any(|s| s.contains(n))) {
+                self.unsupported(v.span, "un `var` che ridichiara un nome di un blocco esterno", "x = … senza var, o let con un altro nome");
+            }
+        }
         let mut out: Vec<Stmt> = v
             .declarations
             .iter()

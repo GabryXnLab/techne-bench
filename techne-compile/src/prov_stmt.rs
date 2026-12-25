@@ -14,6 +14,8 @@ pub(crate) struct Cx<'a> {
     pub(crate) printed: Vec<Printed>,
     pub(crate) rets: Vec<Val>,
     pub(crate) active: Vec<&'a str>,
+    /// Funzioni locali già espanse, contro [`crate::scan::MAX_INLININGS`].
+    pub(crate) inlined: usize,
     pub(crate) line: u32,
     /// Funzioni (anche anonime) in corso: fuori da ogni funzione un `return` è l'uscita del programma.
     pub(crate) fn_depth: usize,

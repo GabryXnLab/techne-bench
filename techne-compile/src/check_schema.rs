@@ -30,7 +30,12 @@ pub(crate) fn edit_distance(a: &str, b: &str) -> usize {
 /// Distanza se `a` e `b` sono abbastanza vicini da essere lo stesso nome scritto male: al più 2 e
 /// sempre sotto la lunghezza del più corto (`e` non è un refuso di `z`).
 pub(crate) fn near(a: &str, b: &str) -> Option<usize> {
-    let d = edit_distance(&a.to_lowercase(), &b.to_lowercase());
+    let (la, lb) = (a.to_lowercase(), b.to_lowercase());
+    // La distanza è almeno la differenza di lunghezza: senza, ogni coppia di nomi lunghi costa il prodotto.
+    if la.chars().count().abs_diff(lb.chars().count()) > 2 {
+        return None;
+    }
+    let d = edit_distance(&la, &lb);
     (d <= 2 && d < a.chars().count().min(b.chars().count())).then_some(d)
 }
 

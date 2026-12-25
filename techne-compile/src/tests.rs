@@ -101,3 +101,11 @@ fn ir_roundtrips_through_json() {
     let back: crate::Program = serde_json::from_str(&serde_json::to_string(&p).unwrap()).unwrap();
     assert_eq!(back, p);
 }
+
+/// Il `var` di un blocco è la stessa variabile di fuori: `emit_js` ne dichiarerebbe una seconda con `let`.
+#[test]
+fn var_redeclaring_an_outer_name_is_rejected() {
+    let errs = errors("var x = 1;\nif (x) {\n    var x = 2;\n}\nconsole.log(x);");
+    assert_eq!(errs.iter().map(|e| (e.line, e.kind)).collect::<Vec<_>>(), [(3, ErrorKind::Unsupported)]);
+    assert!(compile_ts("for (var i = 0; i < 2; i++) {}\nfor (var i = 0; i < 2; i++) { var y = i; }").is_ok());
+}

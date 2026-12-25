@@ -9,6 +9,9 @@ readme = "../README.md"
 keywords = ["agent", "llm", "code-mode", "sandbox", "typescript"]
 categories = ["development-tools"]
 
+[lib]
+doctest = false
+
 [dependencies]
 techne-core.workspace = true
 serde_json.workspace = true

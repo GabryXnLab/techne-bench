@@ -3,7 +3,7 @@
 //! cambiata che resta la stessa chiamata (stesso strumento, stessa variabile) è un `Changed` con i
 //! campi toccati: chi propone una modifica mostra «formula: expr», non due blocchi di testo.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 
 use serde::{Deserialize, Serialize};
 
@@ -99,12 +99,21 @@ fn call_of(e: &Expr) -> Option<&str> {
 fn fields(a: &StmtKind, b: &StmtKind) -> Vec<String> {
     let (Some(pa), Some(pb)) = (arg_object(a), arg_object(b)) else { return Vec::new() };
     let (na, nb) = (named(pa), named(pb));
-    let get = |v: &[(String, Expr)], k: &str| v.iter().position(|(x, _)| x == k).map(|p| v[p].1.clone());
+    let (ia, ib) = (by_key(&na), by_key(&nb));
     let keys: BTreeSet<&String> = na.iter().chain(&nb).map(|(k, _)| k).collect();
-    let mut out: Vec<String> = keys.into_iter().filter(|k| get(&na, k) != get(&nb, k)).cloned().collect();
+    let mut out: Vec<String> = keys.into_iter().filter(|k| ia.get(k.as_str()).map(|x| x.1) != ib.get(k.as_str()).map(|x| x.1)).cloned().collect();
     // Ordine di sorgente del nuovo, poi le chiavi tolte: è l'ordine in cui l'utente legge i campi.
-    out.sort_by_key(|k| nb.iter().position(|(x, _)| x == k).unwrap_or(usize::MAX));
+    out.sort_by_key(|k| ib.get(k.as_str()).map_or(usize::MAX, |&(i, _)| i));
     out
+}
+
+/// Posizione e valore della prima occorrenza di ogni chiave.
+fn by_key(v: &[(String, Expr)]) -> HashMap<&str, (usize, &Expr)> {
+    let mut m = HashMap::new();
+    for (i, (k, e)) in v.iter().enumerate() {
+        m.entry(k.as_str()).or_insert((i, e));
+    }
+    m
 }
 
 fn named(props: &[Prop]) -> Vec<(String, Expr)> {

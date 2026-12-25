@@ -11,7 +11,7 @@ use std::collections::{HashMap, HashSet};
 use ruff_python_ast::Stmt as PyStmt;
 use ruff_text_size::TextRange;
 
-use crate::ir::{Expr, Lit, Program, SourceLang};
+use crate::ir::{Expr, Lit, Pattern, Program, SourceLang, Stmt, StmtKind};
 use crate::{CompileError, ErrorKind};
 
 /// Builtin ed eccezioni di Python che il sottoinsieme ammette: mai strumenti.
@@ -37,7 +37,9 @@ pub(crate) fn python(src: &str) -> Result<Program, Vec<CompileError>> {
         }
     };
     let module = parsed.into_syntax();
-    let body = cx.block(&module.body, true);
+    cx.open_function(&[], &module.body, true);
+    let body = cx.block(&module.body);
+    let body = cx.close_function(1, body);
     if cx.errors.is_empty() {
         Ok(Program { lang: SourceLang::Python, body, tool_calls: cx.next_call })
     } else {
@@ -52,6 +54,8 @@ pub(crate) fn python(src: &str) -> Result<Program, Vec<CompileError>> {
 pub(crate) struct Scope {
     assigned: HashMap<String, u32>,
     seen: HashSet<String>,
+    /// Per modulo e funzioni (non lambda né comprehension): i nomi da dichiarare in testa.
+    declare: Option<Vec<String>>,
 }
 
 pub(crate) struct Lower {
@@ -60,6 +64,9 @@ pub(crate) struct Lower {
     /// Nomi importati dai moduli ammessi: globali, mai strumenti.
     imported: HashSet<String>,
     next_call: u32,
+    next_temp: u32,
+    /// `except` aperti: il nome dell'eccezione e se un `raise` senza argomento lo usa.
+    handlers: Vec<(String, bool)>,
     errors: Vec<CompileError>,
 }
 
@@ -68,7 +75,7 @@ impl Lower {
         let line_starts = std::iter::once(0)
             .chain(src.bytes().enumerate().filter(|(_, b)| *b == b'\n').map(|(i, _)| i as u32 + 1))
             .collect();
-        Self { line_starts, scopes: Vec::new(), imported: HashSet::new(), next_call: 0, errors: Vec::new() }
+        Self { line_starts, scopes: Vec::new(), imported: HashSet::new(), next_call: 0, next_temp: 0, handlers: Vec::new(), errors: Vec::new() }
     }
 
     fn line(&self, r: TextRange) -> u32 {
@@ -115,27 +122,47 @@ impl Lower {
         }
     }
 
-    /// Un corpo con il suo ambito: i nomi assegnati ovunque nel corpo valgono dall'inizio.
-    fn block(&mut self, stmts: &[PyStmt], push_scope: bool) -> Vec<crate::ir::Stmt> {
-        if push_scope {
-            self.push_scope(names::assigned(stmts));
-        }
-        let out = stmts.iter().flat_map(|s| self.stmt(s)).collect();
-        if push_scope {
-            self.scopes.pop();
-        }
-        out
+    fn block(&mut self, stmts: &[PyStmt]) -> Vec<Stmt> {
+        stmts.iter().flat_map(|s| self.stmt(s)).collect()
     }
 
-    fn push_scope(&mut self, assigned: HashMap<String, u32>) {
-        self.scopes.push(Scope { assigned, seen: HashSet::new() });
+    /// Apre l'ambito di una funzione o del modulo: i nomi assegnati ovunque nel corpo valgono dall'inizio, e
+    /// quelli da dichiarare in testa risultano già dichiarati.
+    fn open_function(&mut self, params: &[String], stmts: &[PyStmt], module: bool) {
+        let names = names::scope(params, stmts, module);
+        let seen = names.hoisted.iter().cloned().collect();
+        let declare = Some(names.hoisted.into_iter().collect());
+        self.scopes.push(Scope { assigned: names.assigned, seen, declare });
     }
 
-    /// Ambito di una lambda o di una comprehension: solo i parametri.
+    /// Chiude l'ambito di `open_function` e antepone al corpo le sue dichiarazioni.
+    fn close_function(&mut self, line: u32, mut body: Vec<Stmt>) -> Vec<Stmt> {
+        let declare = self.scopes.pop().and_then(|s| s.declare).unwrap_or_default();
+        let lets = declare.into_iter().map(|n| Stmt { line, kind: StmtKind::Let { pat: Pattern::Ident(n), init: None, mutable: true } });
+        body.splice(0..0, lets);
+        body
+    }
+
+    /// Ambito di una lambda, di una comprehension o dei parametri di una `def`: nomi già dichiarati.
     fn push_params(&mut self, names: impl IntoIterator<Item = String>) {
-        let assigned = names.into_iter().map(|n| (n, 2)).collect();
-        let seen = HashSet::new();
-        self.scopes.push(Scope { assigned, seen });
+        let assigned: HashMap<String, u32> = names.into_iter().map(|n| (n, 2)).collect();
+        let seen = assigned.keys().cloned().collect();
+        self.scopes.push(Scope { assigned, seen, declare: None });
+    }
+
+    /// Una variabile del compilatore, dichiarata in testa alla funzione in corso.
+    fn temp(&mut self) -> String {
+        let name = format!("__py_cmp{}", self.next_temp);
+        self.next_temp += 1;
+        if let Some(d) = self.scopes.iter_mut().rev().find_map(|s| s.declare.as_mut()) {
+            d.push(name.clone());
+        }
+        name
+    }
+
+    /// `name` è già dichiarato nel suo ambito?
+    fn is_bound(&self, name: &str) -> bool {
+        self.scopes.iter().rev().find(|s| s.assigned.contains_key(name)).is_some_and(|s| s.seen.contains(name))
     }
 
     /// Prima assegnazione di `name` nel suo ambito? Se sì la segna come vista; dice anche se sarà riassegnata.

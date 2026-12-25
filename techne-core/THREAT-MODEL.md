@@ -8,10 +8,10 @@ code execution*). Questo documento dice cosa la libreria limita, cosa no, e cosa
 
 | Via | Cosa dà techne | Cosa non dà |
 |---|---|---|
-| Errore dell'LLM | `Gate` per **ogni chiamata interna**: whitelist (`HostError::NotAllowed` fatale anche se catturato), tetto di chiamate, `Effect::Propose` per le scritture (il cliente le valida e applica dopo), `Write` solo dichiarato declassato a `Propose` (`Policy::from_specs`), `Vfs` effimero con tetti di file | che uno strumento `Read` sia davvero in sola lettura; tetti di CPU o di byte per chiamata |
+| Errore dell'LLM | `Gate` per **ogni chiamata interna**: whitelist (`HostError::NotAllowed` fatale anche se catturato), tetto di chiamate e di byte di argomenti ed esiti (`Limits::max_call_bytes`), `Effect::Propose` per le scritture (il cliente le valida e applica dopo), `Write` solo dichiarato declassato a `Propose` (`Policy::from_specs`), con `Gate::guarded` nessuna scrittura arriva al backend da un programma e gli argomenti passano dalla `DomainPolicy`, `Vfs` effimero con tetti di file | che uno strumento `Read` sia davvero in sola lettura; tetti di CPU per chiamata; il tetto di byte conta un esito dopo che lo strumento lo ha già prodotto |
 | Supply chain / modello compromesso | il programma vede solo gli strumenti in whitelist; il tetto limita il danno | isolamento di processo: un bug del motore (QuickJS in C, Monty) vale per tutto il processo |
 | Iniezione da esito o fonte | gli esiti tornano come **dati** (`risultato`, `dati`), mai come codice; le proposte non si applicano da sole; i numeri degli esiti entrano nella provenienza e quelli inventati dallo script escono come `unverified` | rilevare istruzioni ostili dentro un esito; impedire che l'LLM, indotto, usi strumenti leciti per scopi sbagliati; provenienza dei testi (solo i numeri) |
-| Agente esposto | gate e tetti valgono per ogni esecuzione | autenticazione, quote per utente, limiti di frequenza: compito del cliente |
+| Agente esposto | gate e tetti valgono per ogni esecuzione; con `Access` tetti al minuto e al giorno per cliente e dominio | autenticazione (il nome del cliente lo dà chi chiama); salvare i contatori fra gli avvii |
 
 ## Limiti reali per runtime (configurazione di Athena, verificati sui crate)
 
@@ -34,7 +34,8 @@ code execution*). Questo documento dice cosa la libreria limita, cosa no, e cosa
 
 **Comune**: `Gate::call` tiene il lock durante la chiamata al backend e controlla lo stop solo **prima**: uno
 strumento lento o bloccato non è interrompibile dalla libreria; il tempo per strumento lo limita il cliente nel suo
-`ToolBackend`.
+`ToolBackend`. `techne-mcp` lo fa per i lavori lunghi: scaduta la durata, o con `interrompi` a forza, termina il comando in
+corso (a un server a monte smette solo di aspettare).
 
 ## Cosa techne NON garantisce
 
@@ -45,11 +46,12 @@ strumento lento o bloccato non è interrompibile dalla libreria; il tempo per st
 5. Che l'`Effect` dichiarato da uno strumento sia vero (salvo `Write` dichiarato → `Propose`).
 6. Esiti privi di istruzioni ostili.
 7. Che una proposta, applicata dal cliente, sia innocua.
-8. Quote, autenticazione e limiti per utente.
+8. Autenticazione; quote e limiti per utente senza `Access`, o con contatori non salvati (`Meter::snapshot`).
+9. Che un argomento ammesso dalla `DomainPolicy` porti dove dice: link simbolici, DNS e comandi che ne lanciano altri
+   non si risolvono.
 
 ## Raccomandazioni (aperte)
 
-- Tetto cumulativo di byte di argomenti ed esiti per esecuzione in `Limits` (oggi solo il numero di chiamate).
 - Valutare di togliere `TypedArrays` e `Proxy` dagli intrinseci QuickJS se nessuno strumento li richiede.
 - Avviso a compilazione o test se un cliente usa il runtime Python senza `monty-alloc`.
 - Timeout per chiamata nel contratto del `ToolBackend`, o la regola esplicita che lo applica il cliente.

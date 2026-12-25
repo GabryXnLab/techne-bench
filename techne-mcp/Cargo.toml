@@ -9,6 +9,9 @@ readme = "../README.md"
 keywords = ["agent", "llm", "code-mode", "mcp", "tools"]
 categories = ["development-tools"]
 
+[lib]
+doctest = false
+
 [features]
 default = ["rhai", "typescript", "python"]
 rhai = ["dep:techne-rt-rhai"]
@@ -27,6 +30,12 @@ serde_json.workspace = true
 thiserror.workspace = true
 tokio.workspace = true
 anyhow.workspace = true
+# La stessa versione di `rmcp`, che ne prende il `CommandWrap`: gruppo di processi e Job Object.
+process-wrap = { version = "10", features = ["tokio1", "process-group", "job-object", "kill-on-drop"] }
+
+[target.'cfg(unix)'.dependencies]
+# Diretta e non di workspace: i crate sono duplicati altrove, con un Cargo.toml di radice diverso.
+libc = "0.2"
 
 [dev-dependencies]
 tempfile.workspace = true

@@ -7,6 +7,10 @@ Dal modello di minaccia (`techne-core/THREAT-MODEL.md`) e da `docs/research/15-c
   campionamento e non interrompe uno strumento in corso.
 - **Gate sulle chiamate interne.** Con un solo `esegui` ogni controllo (whitelist, tetto di chiamate, scritture come
   proposte) deve scattare dentro il programma, non sullo strumento che lo esegue.
+- **Lavori lunghi.** Un servizio che esegue ciò che dice un agente passa sempre da `Gate` e `Limits`, mai da un `exec`
+  libero, e non apre porte: `techne-mcp` parla solo su stdio. Chi lo mette dietro una porta, anche su localhost, deve
+  aggiungere l'autenticazione: ogni processo della macchina raggiunge localhost. Un lavoro fermato a forza può
+  lasciare effetti a metà, e le chiamate già fatte non si annullano.
 - **Avvelenamento e iniezione.** Gli esiti tornano come dati, mai come codice, ma techne non riconosce istruzioni
   ostili. Fonti dell'utente o pagine web che inducono l'agente ad annotare o salvare funzioni sono il vettore
   (AgentPoison: più dell'80% di successo con meno dello 0,1% di memoria avvelenata, secondo la ricerca citata).

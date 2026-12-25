@@ -10,8 +10,26 @@ fn field(obj: Expr, name: &str) -> Expr {
     Expr::Field { obj: Box::new(obj), name: name.to_string(), optional: false }
 }
 
-fn method(obj: Expr, name: &str, args: Vec<Expr>) -> Expr {
+pub(super) fn method(obj: Expr, name: &str, args: Vec<Expr>) -> Expr {
     Expr::Call { callee: Box::new(field(obj, name)), args: args.into_iter().map(Arg::Value).collect(), optional: false }
+}
+
+/// Il testo di `e` è di sicuro una lista o una tupla: `+` la concatena, non somma.
+pub(super) fn is_list(e: &PyExpr) -> bool {
+    match e {
+        PyExpr::List(_) | PyExpr::Tuple(_) | PyExpr::ListComp(_) => true,
+        PyExpr::BinOp(b) => b.op == Operator::Add && (is_list(&b.left) || is_list(&b.right)),
+        _ => false,
+    }
+}
+
+/// Valutare `e` due volte cambierebbe il programma.
+fn has_effects(e: &Expr) -> bool {
+    let mut found = false;
+    crate::visit::expr(e, &mut |x| {
+        found |= matches!(x, Expr::ToolCall { .. } | Expr::Call { .. } | Expr::New { .. } | Expr::Assign { .. } | Expr::Await(_));
+    });
+    found
 }
 
 fn lambda(pat: Pattern, body: Expr, line: u32) -> Expr {
@@ -94,7 +112,6 @@ impl Lower {
             PyExpr::Await(a) => Expr::Await(Box::new(self.expr(&a.value))),
             PyExpr::Named(n) => {
                 let PyExpr::Name(t) = &*n.target else { return Expr::Lit(Lit::Undefined) };
-                self.walrus(t.id.as_str());
                 Expr::Assign { target: Place::Var(t.id.to_string()), op: AssignOp::Set, value: Box::new(self.expr(&n.value)) }
             }
             other => {
@@ -109,12 +126,6 @@ impl Lower {
                 self.unsupported(other.range(), what, allowed);
                 Expr::Lit(Lit::Undefined)
             }
-        }
-    }
-
-    fn walrus(&mut self, name: &str) {
-        if let Some(s) = self.scopes.last_mut() {
-            s.assigned.entry(name.to_string()).and_modify(|c| *c += 1).or_insert(2);
         }
     }
 
@@ -162,6 +173,9 @@ impl Lower {
 
     fn binop(&mut self, b: &ast::ExprBinOp) -> Expr {
         let (l, r) = (self.expr(&b.left), self.expr(&b.right));
+        if b.op == Operator::Add && (is_list(&b.left) || is_list(&b.right)) {
+            return method(l, "concat", vec![r]);
+        }
         let op = match b.op {
             Operator::Add => BinOp::Add,
             Operator::Sub => BinOp::Sub,
@@ -188,9 +202,19 @@ impl Lower {
 
     fn compare(&mut self, c: &ast::ExprCompare) -> Expr {
         let operands: Vec<Expr> = c.operands.iter().map(|o| self.expr(o)).collect();
+        let mut operands = operands.into_iter();
+        let mut left = operands.next().unwrap_or(Expr::Lit(Lit::Undefined));
         let mut parts = Vec::new();
-        for (i, op) in c.ops.iter().enumerate() {
-            let (l, r) = (Box::new(operands[i].clone()), Box::new(operands[i + 1].clone()));
+        for (i, (op, mut right)) in c.ops.iter().zip(operands).enumerate() {
+            // In `a < f() < b` il termine di mezzo si valuta una volta sola.
+            let next = if i + 1 < c.ops.len() && has_effects(&right) {
+                let t = self.temp();
+                right = Expr::Assign { target: Place::Var(t.clone()), op: AssignOp::Set, value: Box::new(right) };
+                Expr::Var(t)
+            } else {
+                right.clone()
+            };
+            let (l, r) = (Box::new(std::mem::replace(&mut left, next)), Box::new(right));
             let bin = |op| Expr::Binary { op, left: l.clone(), right: r.clone() };
             parts.push(match op {
                 CmpOp::Eq => bin(BinOp::StrictEq),
@@ -250,7 +274,7 @@ impl Lower {
 
     fn lambda_expr(&mut self, l: &ast::ExprLambda) -> Expr {
         let params = l.parameters.as_deref();
-        let names = params.map(|p| self.param_names(p)).unwrap_or_default();
+        let names = params.map(super::names::param_names).unwrap_or_default();
         self.push_params(names);
         let (params, rest) = params.map_or((Vec::new(), None), |p| self.params(p));
         let line = self.line(l.body.range());

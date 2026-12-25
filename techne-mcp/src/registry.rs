@@ -19,6 +19,8 @@ pub enum RegistryError {
     EmptyCommand(String),
     #[error("server a monte «{name}»: {message}")]
     Upstream { name: String, message: String },
+    #[error(transparent)]
+    Jobs(#[from] crate::jobs::JobsError),
 }
 
 /// Uno strumento eseguito come processo: gli argomenti arrivano su stdin come JSON, lo stdout è

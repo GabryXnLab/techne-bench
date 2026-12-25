@@ -9,11 +9,16 @@ readme = "../README.md"
 keywords = ["agent", "llm", "code-mode", "sandbox", "tools"]
 categories = ["development-tools"]
 
+[lib]
+doctest = false
+
 [features]
 # Kit di conformità pubblico: ogni esecutore, anche fuori da questo repo, lo usa nei suoi test.
 testkit = []
 
 [dependencies]
 serde.workspace = true
-serde_json.workspace = true
+# `float_roundtrip`: l'hash di una proposta deve reggere salvataggio e rilettura dei suoi numeri.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+sha2 = "0.11"
 thiserror.workspace = true

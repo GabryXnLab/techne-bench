@@ -43,3 +43,12 @@ fn empty_programs() {
     assert_eq!(d("", "testo({ md: \"a\" });"), vec![Added { new: 0 }]);
     assert_eq!(d("testo({ md: \"a\" });", ""), vec![Removed { old: 0 }]);
 }
+
+#[test]
+fn many_fields_report_only_the_changed_one_and_a_repeated_key_counts_once() {
+    let fields = |last: u32| (0..5000).map(|i| format!("k{i}: {}", if i == 4999 { last } else { i })).collect::<Vec<_>>().join(", ");
+    let (a, b) = (format!("t({{ {} }});", fields(1)), format!("t({{ {} }});", fields(2)));
+    assert_eq!(d(&a, &b), vec![Changed { old: 0, new: 0, fields: vec!["k4999".into()] }]);
+    // Di una chiave ripetuta conta la prima occorrenza.
+    assert_eq!(d("t({ a: 1, a: 2 });", "t({ a: 1, a: 3 });"), vec![Changed { old: 0, new: 0, fields: vec![] }]);
+}

@@ -78,6 +78,7 @@ pub fn run_program(rt: &dyn ScriptRuntime, program: &str, gate: &Arc<Gate>, limi
     let host: Arc<dyn HostApi> = gate.clone();
     let raw = rt.run(program, host, limits);
     let tools = gate.tools();
+    gate.mark_literals(program);
     let rec = gate.take_record();
 
     let line = raw.error.as_ref().and_then(|e| e.line);

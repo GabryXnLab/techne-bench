@@ -4,6 +4,11 @@ use std::collections::HashMap;
 
 use crate::ir::{Arg, BinOp, Expr, Function, Lit, Pattern, Place, Stmt, StmtKind};
 
+/// Tetti dell'espansione delle funzioni locali in `flow` e `prov`: `f1` che chiama due volte `f2`, che
+/// chiama due volte `f3`…, costa 2^k. Oltre, la chiamata si tratta come ricorsiva.
+pub(crate) const MAX_INLINE_DEPTH: usize = 64;
+pub(crate) const MAX_INLININGS: usize = 10_000;
+
 /// Funzioni dichiarate (anche `const f = () => …`) per nome, ovunque nel programma.
 pub(crate) fn collect_funcs<'a>(body: &'a [Stmt], out: &mut HashMap<&'a str, &'a Function>) {
     for s in body {

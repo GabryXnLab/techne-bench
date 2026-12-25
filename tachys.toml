@@ -1,0 +1,6 @@
+# Configurazione di tachys (facoltativo: senza, valgono `cargo test --workspace` e la CI).
+# Nessun test legge fuori dal proprio crate: non serve `[ermetici]`.
+
+[selezione]
+# File che nessun test, `include_str!` o build script legge: da soli non fanno riprovare niente.
+ignora = ["*.md", "LICENSE-*", "richieste/**", "scripts/**", "techne-example/**", ".github/**", ".claude/**"]

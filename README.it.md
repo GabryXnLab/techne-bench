@@ -12,7 +12,7 @@ chiamata interna. Nessuna dipendenza da un cliente: un progetto porta solo il pr
 | `techne-sigs` | firme per lingua (TS, Python, Rhai) e indice a una riga per strumento |
 | `techne-compile` | compila il sottoinsieme TS/Python in un IR: controllo contro le firme, diff semantico, provenienza |
 | `techne-rt-rhai`, `-ts`, `-py` | esecutori (Rhai; oxc + QuickJS; Monty) |
-| `techne-mcp` | server MCP stdio: carica un `tools.json` e offre `cerca`, `firme`, `esegui` a qualunque client |
+| `techne-mcp` | server MCP stdio: carica un `tools.json` e offre `cerca`, `firme`, `esegui` a qualunque client; con `--lavori <cartella>` anche i lavori lunghi (`avvia`, `stato`, `interrompi`, `elenca`) |
 | `techne-bench` | banco con oracoli deterministici, split `dev`/nascosto, confronti appaiati |
 | `techne-example` | progetto minimo: 3 strumenti dipendenti, MCP, una famiglia di banco (`--fake`) |
 

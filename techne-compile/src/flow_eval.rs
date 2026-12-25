@@ -2,7 +2,7 @@
 
 use crate::flow::{CallNode, Cx, Deps, HOF, MUTATORS};
 use crate::ir::{Arg, Expr, Function, Place, Prop, PropKey};
-use crate::scan::{array_len, root_var};
+use crate::scan::{MAX_INLINE_DEPTH, MAX_INLININGS, array_len, root_var};
 use techne_core::Effect;
 
 impl<'a> Cx<'a> {
@@ -44,10 +44,11 @@ impl<'a> Cx<'a> {
             })
             .collect();
         let all: Deps = per_arg.iter().flatten().copied().collect();
-        if self.active.contains(&name) {
+        if self.active.contains(&name) || self.active.len() >= MAX_INLINE_DEPTH || self.inlined >= MAX_INLININGS {
             self.total = None;
             return all;
         }
+        self.inlined += 1;
         self.active.push(name);
         let ret = self.scoped(|c| {
             for (i, p) in f.params.iter().enumerate() {
