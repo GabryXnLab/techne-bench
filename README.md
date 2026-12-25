@@ -137,7 +137,7 @@ own.
 | `techne-sigs` | per-language signatures (TS, Python, Rhai) and a one-line index per tool |
 | `techne-compile` | compiles the TS/Python subset to an IR: check against signatures, semantic diff, provenance |
 | `techne-rt-rhai`, `-ts`, `-py` | executors (Rhai; oxc + QuickJS; Monty) |
-| `techne-mcp` | stdio MCP server: loads a `tools.json`, offers `cerca`, `firme`, `esegui` to any client |
+| `techne-mcp` | stdio MCP server: loads a `tools.json`, offers `cerca`, `firme`, `esegui` to any client; with `--lavori <dir>` also long-running jobs (`avvia`, `stato`, `interrompi`, `elenca`) |
 | `techne-bench` | benchmark with deterministic oracles, `dev`/held-out split, paired comparisons |
 | `techne-example/` | minimal project data (not a crate): 3 dependent tools, MCP config, one bench family (`--fake`) |
 

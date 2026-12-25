@@ -3,10 +3,10 @@
 //! un'aritmetica sugli esiti o sui letterali è `Computed`, cioè lo script l'ha calcolata e non è
 //! verificata dal motore. Sostituisce l'euristica testuale di `find_unverified` dove l'IR c'è.
 
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 use serde_json::Value;
-use techne_core::{Unverified, SMALL_INT, collect_numbers, token_matches, tokens};
+use techne_core::{Unverified, collect_numbers, find_unverified};
 
 use crate::ir::Program;
 use crate::prov_stmt::Cx;
@@ -30,7 +30,8 @@ pub struct Output {
 /// Un argomento di `console.log` con i numeri letterali che contiene (il dato del problema).
 pub(crate) struct Printed {
     pub(crate) output: Output,
-    pub(crate) lits: Vec<f64>,
+    /// Come bit (`f64::to_bits`), senza doppioni.
+    pub(crate) lits: BTreeSet<u64>,
 }
 
 pub fn outputs(program: &Program) -> Vec<Output> {
@@ -38,49 +39,70 @@ pub fn outputs(program: &Program) -> Vec<Output> {
 }
 
 /// Numeri di `output` che lo script ha calcolato: non vengono dagli esiti che raggiungono lo
-/// stampato né dai letterali che vi arrivano. Gli interi piccoli restano esenti come in
-/// `find_unverified`. Gli esiti di chiamate che non arrivano all'output non danno copertura: un
+/// stampato né dai letterali che vi arrivano. Gli interi piccoli restano esenti e l'elenco ha il tetto di
+/// [`find_unverified`]. Gli esiti di chiamate che non arrivano all'output non danno copertura: un
 /// valore calcolato che coincide per caso con essi è comunque non verificato.
 pub fn unverified_exact(program: &Program, output: &str, tool_results: &[(u32, Value)]) -> Vec<Unverified> {
+    let mut results: HashMap<u32, Vec<&Value>> = HashMap::new();
+    for (id, v) in tool_results {
+        results.entry(*id).or_default().push(v);
+    }
+    let printed = analyze(program);
     let mut pool = Vec::new();
-    for p in analyze(program) {
-        pool.extend(&p.lits);
+    // Lo stesso percorso stampato cento volte, o percorsi diversi che arrivano allo stesso sotto-valore,
+    // si contano una volta: il lavoro cresce con gli esiti e con l'output, non con il loro prodotto.
+    let (mut paths, mut nodes) = (HashSet::new(), HashSet::new());
+    for p in &printed {
+        pool.extend(p.lits.iter().map(|b| f64::from_bits(*b)));
         for o in &p.output.origins {
             let Origin::Tool { call, path } = o else { continue };
-            for (_, v) in tool_results.iter().filter(|(id, _)| id == call) {
-                resolve(v, path).into_iter().for_each(|r| collect_numbers(r, &mut pool));
+            if !paths.insert((*call, path)) {
+                continue;
+            }
+            for v in results.get(call).into_iter().flatten().copied() {
+                for r in resolve(v, path) {
+                    if nodes.insert(std::ptr::from_ref(r)) {
+                        collect_numbers(r, &mut pool);
+                    }
+                }
             }
         }
     }
-    let mut out: Vec<Unverified> = Vec::new();
-    for t in tokens(output) {
-        let small = t.value.fract() == 0.0 && t.value.abs() <= SMALL_INT;
-        let covered = pool.iter().any(|&k| token_matches(&t, &[k]));
-        if small || covered || out.iter().any(|u| u.text == t.text) {
-            continue;
-        }
-        out.push(Unverified { text: t.text.to_string(), value: t.value });
-    }
-    out
+    // Senza programma: i letterali che contano sono solo quelli arrivati allo stampato, già in `pool`.
+    find_unverified(output, "", &pool)
 }
 
 /// I sotto-valori di `v` lungo `path`; dove il percorso non esiste resta il valore raggiunto fin lì
-/// (non so dove stia, quindi non lo escludo).
-fn resolve<'v>(v: &'v Value, path: &[String]) -> Vec<&'v Value> {
-    let Some((seg, rest)) = path.split_first() else { return vec![v] };
+/// (non so dove stia, quindi non lo escludo). A ogni passo un valore compare una volta: più `*` su
+/// oggetti annidati altrimenti lo ripetono in modo combinatorio.
+pub(crate) fn resolve<'v>(v: &'v Value, path: &[String]) -> Vec<&'v Value> {
+    let (mut frontier, mut out) = (vec![v], Vec::new());
+    for seg in path {
+        let mut seen = HashSet::new();
+        let mut next = Vec::new();
+        for v in frontier {
+            let found = step(v, seg);
+            if found.is_empty() {
+                out.push(v);
+            }
+            next.extend(found.into_iter().filter(|n| seen.insert(std::ptr::from_ref(*n))));
+        }
+        frontier = next;
+    }
+    out.extend(frontier);
+    out
+}
+
+fn step<'v>(v: &'v Value, seg: &str) -> Vec<&'v Value> {
     // `*` su un oggetto: l'oggetto stesso (un elenco di esiti ha l'esito per elemento) o i suoi valori.
-    let next: Vec<&Value> = match v {
+    match v {
         Value::Object(m) if seg == "*" => std::iter::once(v).chain(m.values()).collect(),
         _ if seg == "*" && !v.is_array() => vec![v],
         Value::Object(m) => m.get(seg).into_iter().collect(),
         Value::Array(a) if seg == "*" => a.iter().collect(),
         Value::Array(a) => seg.parse::<usize>().ok().and_then(|i| a.get(i)).into_iter().collect(),
         _ => Vec::new(),
-    };
-    if next.is_empty() {
-        return vec![v];
     }
-    next.into_iter().flat_map(|n| resolve(n, rest)).collect()
 }
 
 pub(crate) fn analyze(program: &Program) -> Vec<Printed> {

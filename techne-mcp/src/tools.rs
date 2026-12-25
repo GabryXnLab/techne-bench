@@ -1,4 +1,4 @@
-//! I tre strumenti esposti al cliente MCP e il testo dei loro esiti.
+//! Gli strumenti esposti al cliente MCP e il testo dei loro esiti.
 
 use std::sync::Arc;
 
@@ -10,6 +10,10 @@ use techne_core::{Effect, Lang, RunOutcome};
 pub const CERCA: &str = "cerca";
 pub const FIRME: &str = "firme";
 pub const ESEGUI: &str = "esegui";
+pub const AVVIA: &str = "avvia";
+pub const STATO: &str = "stato";
+pub const INTERROMPI: &str = "interrompi";
+pub const ELENCA: &str = "elenca";
 
 pub const DEFAULT_LIMIT: usize = 20;
 
@@ -30,6 +34,27 @@ pub struct FirmeArgs {
 pub struct EseguiArgs {
     pub programma: String,
     pub lingua: Option<String>,
+}
+
+#[derive(Deserialize)]
+pub struct AvviaArgs {
+    pub programma: String,
+    pub lingua: Option<String>,
+    pub nome: Option<String>,
+}
+
+#[derive(Deserialize)]
+pub struct StatoArgs {
+    pub id: String,
+    #[serde(default)]
+    pub da: usize,
+}
+
+#[derive(Deserialize)]
+pub struct InterrompiArgs {
+    pub id: String,
+    #[serde(default)]
+    pub forza: bool,
 }
 
 pub fn parse_lang(s: &str) -> Option<Lang> {
@@ -93,8 +118,6 @@ pub fn firme(default: Lang) -> Tool {
 
 /// `effects` = effetti che il gate applicherà: l'annotazione dice al cliente se un programma può scrivere.
 pub fn esegui(default: Lang, effects: &[Effect]) -> Tool {
-    let writes = effects.contains(&Effect::Write);
-    let read_only = effects.iter().all(|e| *e == Effect::Read);
     Tool::new(
         ESEGUI,
         "Esegue un programma breve che chiama le funzioni dell'indice (una funzione globale per strumento, argomenti in un oggetto, esito {risultato, dati}) in una sandbox senza rete né file veri. Restituisce ciò che stampa, il valore finale, le chiamate fatte e le proposte da approvare.",
@@ -107,7 +130,63 @@ pub fn esegui(default: Lang, effects: &[Effect]) -> Tool {
             "required": ["programma"]
         })),
     )
-    .with_annotations(ToolAnnotations::new().read_only(read_only).destructive(writes).idempotent(false).open_world(true))
+    .with_annotations(program_annotations(effects))
+}
+
+fn program_annotations(effects: &[Effect]) -> ToolAnnotations {
+    let writes = effects.contains(&Effect::Write);
+    let read_only = effects.iter().all(|e| *e == Effect::Read);
+    ToolAnnotations::new().read_only(read_only).destructive(writes).idempotent(false).open_world(true)
+}
+
+/// I quattro strumenti dei lavori lunghi.
+pub fn jobs(default: Lang, effects: &[Effect]) -> Vec<Tool> {
+    let id = json!({"type": "string", "description": format!("Identificatore dato da {AVVIA}")});
+    let read = || ToolAnnotations::new().read_only(true).idempotent(true).open_world(false);
+    vec![
+        Tool::new(
+            AVVIA,
+            format!("Come {ESEGUI}, ma torna subito un identificatore e il programma gira in sottofondo: per strumenti che durano minuti. Un lavoro alla volta, gli altri in coda; si segue con {STATO}, si ferma con {INTERROMPI}. Alla chiusura del server si interrompe."),
+            object(json!({
+                "type": "object",
+                "properties": {
+                    "programma": {"type": "string", "description": "Il codice del programma"},
+                    "lingua": lang_schema(default),
+                    "nome": {"type": "string", "description": "Etichetta per riconoscerlo (default: la prima riga del programma)"}
+                },
+                "required": ["programma"]
+            })),
+        )
+        .with_annotations(program_annotations(effects)),
+        Tool::new(
+            STATO,
+            "Stato di un lavoro e una pagina della sua uscita: una riga per chiamata conclusa, poi l'esito. Per leggere solo il nuovo si passa in `da` il `prossimo` della risposta precedente.",
+            object(json!({
+                "type": "object",
+                "properties": {
+                    "id": id.clone(),
+                    "da": {"type": "integer", "minimum": 0, "description": "Byte da cui leggere l'uscita (default 0)"}
+                },
+                "required": ["id"]
+            })),
+        )
+        .with_annotations(read()),
+        Tool::new(
+            INTERROMPI,
+            "Ferma un lavoro in due tempi. Prima il programma si ferma da sé, lasciando finire lo strumento in corso; se non basta, una seconda chiamata con `forza` termina anche lo strumento, che può lasciare effetti a metà.",
+            object(json!({
+                "type": "object",
+                "properties": {
+                    "id": id,
+                    "forza": {"type": "boolean", "description": "Termina lo strumento in corso; vale solo dopo una prima richiesta"}
+                },
+                "required": ["id"]
+            })),
+        )
+        .with_annotations(ToolAnnotations::new().read_only(false).destructive(true).idempotent(true).open_world(false)),
+        Tool::new(ELENCA, "I lavori conservati, dal più recente, con il loro stato.", object(json!({"type": "object", "properties": {}})))
+            .with_annotations(read()),
+    ]
 }
 
 /// L'esito come lo legge il modello: stampa, valore, errore con suggerimento, proposte, non verificati.

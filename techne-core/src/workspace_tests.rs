@@ -73,6 +73,65 @@ fn writes_are_refused_and_same_ir_is_counted_not_copied() {
 }
 
 #[test]
+fn names_that_are_not_short_identifiers_are_refused() {
+    let mut ws = Workspace::new("analisi", 3);
+    let long = "a".repeat(65);
+    for name in ["", "..", "../fuori", "a/b", "a\\b", "due parole", "1uno", "però", "f(args) {}\nfunction g", long.as_str()] {
+        let mut f = area(BODY, &catalog());
+        f.spec.name = name.into();
+        assert_eq!(ws.draft(f), Err(WorkspaceError::BadName(name.into())), "{name:?}");
+    }
+    let mut huge = area(BODY, &catalog());
+    huge.spec.name = "a".repeat(100_000);
+    assert_eq!(ws.draft(huge), Err(WorkspaceError::BadName(long)), "l'errore non porta il nome intero");
+    assert!(ws.functions().is_empty());
+    let mut edge = area(BODY, &catalog());
+    edge.spec.name = format!("_{}", "9".repeat(63));
+    assert_eq!(ws.draft(edge), Ok(Drafted::New));
+}
+
+#[test]
+fn reserved_words_are_refused_in_their_own_language() {
+    let cases = [
+        (Lang::TypeScript, &["return", "function", "class", "await", "arguments"][..], "def"),
+        (Lang::Python, &["return", "def", "None", "lambda"][..], "function"),
+        (Lang::Rhai, &["return", "fn", "loop", "Fn", "eval", "_", "_1"][..], "def"),
+    ];
+    for (lang, reserved, fine) in cases {
+        let mut ws = Workspace::new("analisi", 3);
+        for name in reserved {
+            // `_` e `_1` sono nomi per le altre lingue: qui conta solo la lingua della funzione.
+            let mut f = area(BODY, &catalog());
+            (f.spec.name, f.lang) = ((*name).into(), lang);
+            assert_eq!(ws.draft(f), Err(WorkspaceError::BadName((*name).into())), "{lang:?} {name}");
+        }
+        let mut f = area(BODY, &catalog());
+        (f.spec.name, f.lang) = (fine.into(), lang);
+        assert_eq!(ws.draft(f), Ok(Drafted::New), "{lang:?} {fine}");
+    }
+}
+
+#[test]
+fn a_stored_name_that_draft_would_refuse_never_reaches_the_prelude() {
+    let mut ws = Workspace::new("analisi", 3);
+    for (name, body) in [("area_sotto", BODY), ("buona", "return 1;")] {
+        let mut f = area(body, &catalog());
+        f.spec.name = name.into();
+        ws.draft(f).expect("bozza");
+        ws.evaluated(name, PairedEval { trials: 2, passed_with: 2, passed_without: 1 }, "m1").expect("valutata");
+        ws.promote(name).expect("promossa");
+    }
+    for bad in ["x(){}; integra({}); function y", "return"] {
+        let mut stored = serde_json::to_value(&ws).expect("json");
+        stored["functions"][0]["spec"]["name"] = json!(bad);
+        let loaded: Workspace = serde_json::from_value(stored).expect("l'archivio si legge comunque");
+        assert_eq!(loaded.get(bad).map(|f| f.state), Some(FnState::Obsolete), "{bad}");
+        assert_eq!(loaded.prelude(Lang::TypeScript), "function buona(args) {\n  return 1;\n}\n", "{bad}");
+        assert_eq!(loaded.promoted_specs().len(), 1, "{bad}");
+    }
+}
+
+#[test]
 fn a_changed_signature_or_engine_makes_it_obsolete() {
     let mut ws = Workspace::new("analisi", 3);
     ws.draft(area(BODY, &catalog())).expect("bozza");

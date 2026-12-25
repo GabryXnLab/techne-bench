@@ -182,3 +182,27 @@ fn render_is_deterministic_and_has_fix_and_signature() {
     assert!(a.contains("matrice({ a: string, op: \"det\" | \"inversa\" | \"rango\", punti?: number[] })"), "{a}");
     assert!(a.contains("integra({ da?: number, f: string, var?: string })"), "{a}");
 }
+
+#[test]
+fn two_unknown_args_wanting_the_same_param_are_not_renamed() {
+    let (r, _) = run("deriva({ f: \"x\", vra: \"x\", vat: \"y\" });");
+    assert!(r.fixes.is_empty(), "{r:?}");
+    assert_eq!(kinds(&r), vec![IssueKind::UnknownArg; 2]);
+}
+
+#[test]
+fn thousands_of_unknown_args_are_all_reported() {
+    let args: Vec<String> = (0..20_000).map(|i| format!("chiave{i}: 1")).collect();
+    let (r, _) = run(&format!("deriva({{ f: \"x\", {} }});", args.join(", ")));
+    assert_eq!(r.issues.len(), 20_000);
+    assert!(r.fixes.is_empty());
+}
+
+#[test]
+fn length_prefilter_keeps_the_near_names() {
+    use crate::check_schema::near;
+    assert_eq!(near("abc", "abcde"), Some(2));
+    assert_eq!(near("Integra", "integr"), Some(1));
+    assert_eq!(near("abc", "abcdef"), None);
+    assert_eq!(near(&"a".repeat(100_000), &"a".repeat(200_000)), None);
+}

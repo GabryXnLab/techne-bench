@@ -9,6 +9,9 @@ readme = "../README.md"
 keywords = ["agent", "llm", "code-mode", "sandbox", "rhai"]
 categories = ["development-tools"]
 
+[lib]
+doctest = false
+
 [dependencies]
 techne-core.workspace = true
 # `internals` serve a `on_missing_function` (rifiuto dei nomi fuori whitelist).

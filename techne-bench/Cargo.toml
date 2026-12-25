@@ -10,6 +10,9 @@ keywords = ["agent", "llm", "code-mode", "benchmark", "tools"]
 categories = ["development-tools"]
 default-run = "techne-bench"
 
+[lib]
+doctest = false
+
 [features]
 # Client HTTP OpenAI-compatibile: la libreria resta senza I/O di default.
 live = ["dep:reqwest"]

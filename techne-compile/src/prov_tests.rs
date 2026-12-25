@@ -4,7 +4,8 @@ use serde_json::{Value, json};
 use techne_core::{collect_numbers, find_unverified};
 
 use crate::compile_ts;
-use crate::prov::{Origin, outputs, unverified_exact};
+use crate::prov::{Origin, outputs, resolve, unverified_exact};
+use crate::prov_val::{MAX_ORIGINS, MAX_PATH};
 
 fn origins(src: &str) -> Vec<Vec<Origin>> {
     outputs(&compile_ts(src).unwrap_or_else(|e| panic!("{e:?}"))).into_iter().map(|o| o.origins).collect()
@@ -99,6 +100,14 @@ fn heuristic_flags_a_tool_value_that_exact_provenance_clears() {
     let output = "∫ = 0.6932 (ln 2)";
     assert_eq!(texts(&find_unverified(output, src, &[])), vec!["0.6932"]);
     assert!(unverified_exact(&program, output, &results).is_empty());
+}
+
+/// I letterali stampati entrano nel pool come `f64`, non come i loro bit: un letterale frazionario
+/// stampato tal quale è verificato, il suo doppio calcolato no.
+#[test]
+fn printed_literal_enters_pool_as_number_not_bits() {
+    let program = compile_ts("console.log(\"soglia\", 30.5, 61 * 1);").unwrap();
+    assert_eq!(texts(&unverified_exact(&program, "soglia 30.5 61.25", &[])), vec!["61.25"]);
 }
 
 #[test]
@@ -249,4 +258,141 @@ fn labeled_set_precision_and_recall_are_one() {
     let (hp, hr) = pr(htp, hfp, hfn);
     eprintln!("provenienza esatta: precisione {p:.3} richiamo {r:.3} ({} programmi); euristica: precisione {hp:.3} richiamo {hr:.3}", cases.len());
     assert_eq!((p, r), (1.0, 1.0));
+}
+
+/// L'analisi in un thread a parte: un costo quadratico o combinatorio diventa un test rosso, non appeso.
+fn bounded(src: String, output: String, results: Vec<(u32, Value)>) -> Vec<techne_core::Unverified> {
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || tx.send(unverified_exact(&compile_ts(&src).unwrap(), &output, &results)));
+    rx.recv_timeout(std::time::Duration::from_secs(20)).expect("la provenienza non è tornata in tempo")
+}
+
+#[test]
+fn large_results_and_outputs_are_linear() {
+    let results = res(vec![(0, json!((100..100_100).collect::<Vec<u32>>()))]);
+    // In ordine inverso (una ricerca in fila percorre mezzo elenco a numero) e poi altrettanti mai visti.
+    let output: Vec<String> = (100..100_100).rev().chain(200_000..300_000).map(|n: u32| n.to_string()).collect();
+    let src = "const r = f({});\nconsole.log(r);\nconsole.log(r.manca);".to_string();
+    let got = bounded(src, output.join(" "), results);
+    assert_eq!(got.len(), 200);
+    assert_eq!(got[0].text, "200000");
+}
+
+#[test]
+fn repeated_stars_on_nested_objects_do_not_blow_up() {
+    let nested = (0..60).fold(json!(777), |inner, _| json!({ "a": inner }));
+    let loops: String = (1..=30).map(|i| format!("for (const x{i} of x{}) {{ ", i - 1)).collect();
+    let src = format!("const x0 = f({{}});\n{loops}console.log(x30); {}", "}".repeat(30));
+    assert!(bounded(src, "777".into(), res(vec![(0, nested)])).is_empty());
+}
+
+/// La ricerca per bisezione contro la scansione lineare di tutto il pool, che era il comportamento.
+#[test]
+fn sorted_coverage_matches_the_linear_scan() {
+    let program = compile_ts("const r = f({});\nconsole.log(r);").unwrap();
+    let values = json!([900.0, -42.0, 1.0 / 3.0, 12345.678, 77.0, 2.5e-7, 1e15, -0.0, 1e300, "∫ = 0.6932 (ln 2)", {"a": [16.25, "17.5"]}]);
+    let output = "900 -42 0.33 0.34 12345.68 12345.69 77.0 2.50e-7 2.6e-7 1e15 1000000000000001 1000000000001000 0.0 1e300 1.0e300 1e301 0.6932 0.693 16.2 16.3 17.5 18 -43 13 13 1e999 -1e999 0e999";
+    let mut pool = Vec::new();
+    collect_numbers(&values, &mut pool);
+    let mut expected: Vec<&str> = Vec::new();
+    for t in techne_core::tokens(output) {
+        let small = t.value.fract() == 0.0 && t.value.abs() <= techne_core::SMALL_INT;
+        if !small && !techne_core::token_matches(&t, &pool) && !expected.contains(&t.text) {
+            expected.push(t.text);
+        }
+    }
+    assert_eq!(texts(&unverified_exact(&program, output, &res(vec![(0, values)]))), expected);
+}
+
+#[test]
+fn an_infinite_number_is_not_provenance() {
+    let program = compile_ts("const r = f({});\nconsole.log(r);").unwrap();
+    let results = res(vec![(0, json!({"nota": "1e999", "v": 1.5}))]);
+    assert_eq!(texts(&unverified_exact(&program, "1.5 12345", &results)), vec!["12345"]);
+}
+
+#[test]
+fn a_huge_result_and_output_list_a_bounded_number_of_unverified() {
+    let program = compile_ts(&format!("const r = f({{}});\n{}", "console.log(r);\n".repeat(500))).unwrap();
+    let known: Vec<u32> = (100..100_100).collect();
+    let out: Vec<String> = (100..200_100).map(|n| n.to_string()).collect();
+    let got = unverified_exact(&program, &out.join(" "), &res(vec![(0, json!(known))]));
+    assert_eq!(got.len(), 200);
+    assert_eq!(got[0].text, "100100");
+}
+
+/// La visita ricorsiva di prima, come riferimento.
+fn resolve_recursive<'v>(v: &'v Value, path: &[String]) -> Vec<&'v Value> {
+    let Some((seg, rest)) = path.split_first() else { return vec![v] };
+    let next: Vec<&Value> = match v {
+        Value::Object(m) if seg == "*" => std::iter::once(v).chain(m.values()).collect(),
+        _ if seg == "*" && !v.is_array() => vec![v],
+        Value::Object(m) => m.get(seg).into_iter().collect(),
+        Value::Array(a) if seg == "*" => a.iter().collect(),
+        Value::Array(a) => seg.parse::<usize>().ok().and_then(|i| a.get(i)).into_iter().collect(),
+        _ => Vec::new(),
+    };
+    if next.is_empty() {
+        return vec![v];
+    }
+    next.into_iter().flat_map(|n| resolve_recursive(n, rest)).collect()
+}
+
+fn nodes(v: Vec<&Value>) -> std::collections::BTreeSet<usize> {
+    v.into_iter().map(|x| std::ptr::from_ref(x) as usize).collect()
+}
+
+#[test]
+fn resolve_reaches_the_same_nodes_as_the_recursive_walk() {
+    let v = json!({"a": [{"b": 1, "c": []}, {"b": {"d": 2}}], "e": "x", "f": {"a": [3]}});
+    let segs = ["*", "a", "b", "0", "1", "zz"];
+    for x in segs {
+        for y in segs {
+            for z in segs {
+                let path: Vec<String> = [x, y, z].iter().map(|s| s.to_string()).collect();
+                assert_eq!(nodes(resolve(&v, &path)), nodes(resolve_recursive(&v, &path)), "{path:?}");
+            }
+        }
+    }
+}
+
+#[test]
+fn many_stars_on_nested_objects_do_not_explode() {
+    let mut v = json!(1);
+    for _ in 0..60 {
+        v = json!({"a": v, "b": 2});
+    }
+    let path = vec!["*".to_string(); MAX_PATH];
+    assert!(resolve(&v, &path).len() <= 200);
+}
+
+#[test]
+fn doubling_values_stay_bounded() {
+    let src = format!("let x = \"1.5\";\n{}console.log(x);", "x = [x, x];\n".repeat(60));
+    assert_eq!(origins(&src).len(), 1);
+    let src = format!("let x = f({{}});\n{}console.log(x);", "x = [x.a, x.b];\n".repeat(40));
+    assert!(origins(&src)[0].len() <= MAX_ORIGINS);
+}
+
+#[test]
+fn a_very_long_path_stops_at_the_ancestor() {
+    let src = format!("let x = f({{}});\n{}console.log(x);", "x = x.a;\n".repeat(MAX_PATH + 50));
+    let o = origins(&src);
+    let Origin::Tool { path, .. } = &o[0][0] else { panic!("{:?}", o[0]) };
+    assert_eq!(path.len(), MAX_PATH);
+}
+
+/// `f0` chiama due volte `f1`, che chiama due volte `f2`…: senza tetto sono 2^40 espansioni.
+#[test]
+fn chained_local_functions_do_not_explode() {
+    let mut src = String::new();
+    for i in 0..40 {
+        src.push_str(&format!("function f{i}() {{ f{n}(); f{n}(); }}\n", n = i + 1));
+    }
+    src.push_str("function f40() { const r = t({}); console.log(r.v); }\nf0();");
+    let program = compile_ts(&src).unwrap();
+    assert!(!outputs(&program).is_empty());
+    let graph = crate::flow::flow(&program, &[]);
+    assert_eq!(graph.nodes.len(), 1);
+    assert_eq!(graph.max_calls, None);
 }

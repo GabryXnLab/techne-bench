@@ -9,9 +9,17 @@
 //! conosce il cliente: i suoi concetti (famiglie, scritture come proposte, numeri verificati) arrivano
 //! come campi generici di [`ToolSpec`].
 
+mod access;
+mod catalog;
+mod domain;
 mod escalation;
 mod gate;
+#[cfg(test)]
+mod guard_tests;
+mod matcher;
+mod proposal;
 mod run;
+mod schema;
 mod shape;
 mod spec;
 #[cfg(any(test, feature = "testkit"))]
@@ -31,8 +39,13 @@ use std::sync::Arc;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+pub use access::{Access, Meter, MeterState, NowFn, Usage};
+pub use catalog::{coverage_gaps, description_gaps};
+pub use domain::{ArgMatch, ArgRule, Decision, DenyRule, DomainPolicy, Level, RateLimits, Scope};
 pub use escalation::{Escalation, EscalationState};
 pub use gate::{BackendReply, CallTrace, Gate, Policy, Proposal, STATE_FN, TRACE_BRIEF, ToolBackend};
+pub use matcher::Matcher;
+pub use proposal::{NumberOrigin, NumberSource, SealedProposal};
 pub use run::run_program;
 pub use shape::{DEFAULT_MAX_RESULT_BYTES, Shaped, shape_for_model};
 pub use spec::{Effect, EffectTrust, Example, ToolSpec, canonical_json};
@@ -78,6 +91,9 @@ pub type StopFn = Arc<dyn Fn() -> bool + Send + Sync>;
 pub struct Limits {
     /// Chiamate a strumenti per esecuzione (FASE-CM: 30).
     pub max_calls: u32,
+    /// Byte di argomenti ed esiti di tutte le chiamate di un'esecuzione, scritti in JSON: il numero di
+    /// chiamate non limita ciò che si accumula in tracce, proposte e provenienza.
+    pub max_call_bytes: usize,
     /// Byte di stdout restituiti al modello; il resto si tronca con un avviso.
     pub max_stdout: usize,
     /// Operazioni dell'interprete (istruzioni, passi): ogni runtime lo mappa sul suo contatore.
@@ -93,6 +109,7 @@ impl Default for Limits {
     fn default() -> Self {
         Limits {
             max_calls: 30,
+            max_call_bytes: 32 << 20,
             max_stdout: 4000,
             max_operations: 2_000_000,
             max_memory: 32 << 20,
@@ -149,6 +166,8 @@ pub enum HostError {
     NotAllowed(String),
     #[error("superato il tetto di {0} chiamate a strumenti")]
     TooManyCalls(u32),
+    #[error("superato il tetto di {0} byte fra argomenti ed esiti delle chiamate")]
+    TooManyBytes(usize),
     #[error("{0}")]
     Tool(String),
     #[error("file: {0}")]
@@ -160,7 +179,10 @@ pub enum HostError {
 impl HostError {
     /// Un permesso violato, il tetto e lo stop chiudono l'esecuzione anche se lo script li cattura.
     pub fn is_fatal(&self) -> bool {
-        matches!(self, HostError::NotAllowed(_) | HostError::TooManyCalls(_) | HostError::Stopped)
+        matches!(
+            self,
+            HostError::NotAllowed(_) | HostError::TooManyCalls(_) | HostError::TooManyBytes(_) | HostError::Stopped
+        )
     }
 
     pub fn kind(&self) -> ErrorKind {
@@ -168,7 +190,7 @@ impl HostError {
             HostError::NotAllowed(_) => ErrorKind::ToolNotAllowed,
             HostError::TooManyCalls(_) => ErrorKind::TooManyCalls,
             HostError::Tool(_) => ErrorKind::Tool,
-            HostError::File(_) => ErrorKind::Limit,
+            HostError::File(_) | HostError::TooManyBytes(_) => ErrorKind::Limit,
             HostError::Stopped => ErrorKind::TimedOut,
         }
     }

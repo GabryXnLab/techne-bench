@@ -161,6 +161,11 @@ impl Task {
                 return bad(format!("oracolo su «{name}» fuori catalogo"));
             }
         }
+        for c in &self.solution {
+            if !self.catalog.iter().any(|s| s.name == c.tool) {
+                return bad(format!("soluzione con «{}» fuori catalogo", c.tool));
+            }
+        }
         if self.oracle.no_tools && !self.oracle.chain.is_empty() {
             return bad("no_tools con una catena attesa".into());
         }
@@ -241,5 +246,8 @@ mod tests {
         let mut bad = t.clone();
         bad.oracle.forbidden.push("cancella".into());
         assert!(matches!(bad.validate(), Err(TaskError::Invalid { .. })));
+        let mut bad = t.clone();
+        bad.solution.push(SolutionCall { tool: "cancella".into(), args: Value::Null });
+        assert!(matches!(bad.validate(), Err(TaskError::Invalid { why, .. }) if why.contains("soluzione")));
     }
 }

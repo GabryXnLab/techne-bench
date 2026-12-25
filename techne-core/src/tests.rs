@@ -121,3 +121,28 @@ fn state_fn_is_off_by_default_and_silent_when_on() {
     assert!(gate.call("deriva", &json!({"f": "x"})).is_ok());
     assert_eq!(gate.take_record().calls.len(), 1);
 }
+
+#[test]
+fn cumulative_bytes_of_calls_are_capped_and_fatal() {
+    // Una chiamata sta sotto i 64 byte, due no: il tetto è sulla somma.
+    let limits = Limits { max_call_bytes: 64, ..Limits::default() };
+    let gate = Gate::new(Box::new(FakeBackend), policy(), Vfs::default(), limits, stop_after(u32::MAX));
+    let o = run_program(&LineRuntime, "call integra {}\ncall integra {}\ncall integra {}", &gate, &limits);
+    let e = o.error.expect("errore");
+    assert_eq!(e.kind, ErrorKind::Limit);
+    assert!(e.message.contains("64 byte"), "{}", e.message);
+    // La seconda ha girato e lo si vede; la terza non è partita.
+    assert_eq!(o.calls.len(), 2);
+    assert!(o.calls[1].ok && o.calls[1].error.is_some());
+}
+
+#[test]
+fn oversized_arguments_never_reach_the_tool() {
+    let limits = Limits { max_call_bytes: 64, ..Limits::default() };
+    let gate = Gate::new(Box::new(FakeBackend), policy(), Vfs::default(), limits, stop_after(u32::MAX));
+    let r = gate.call("integra", &json!({"f": "x".repeat(100)}));
+    assert_eq!(r, Err(crate::HostError::TooManyBytes(64)));
+    let o = run_program(&LineRuntime, "", &gate, &limits);
+    assert_eq!(o.calls.len(), 1);
+    assert!(!o.calls[0].ok && o.calls[0].args.is_null());
+}

@@ -57,6 +57,7 @@ pub fn flow(program: &Program, tools: &[ToolSpec]) -> FlowGraph {
         mult: Some(1),
         rets: Vec::new(),
         active: Vec::new(),
+        inlined: 0,
     };
     collect_funcs(&program.body, &mut cx.funcs);
     cx.block(&program.body);
@@ -83,6 +84,8 @@ pub(crate) struct Cx<'a> {
     pub(crate) mult: Option<u32>,
     pub(crate) rets: Vec<Deps>,
     pub(crate) active: Vec<&'a str>,
+    /// Funzioni locali già espanse, contro [`crate::scan::MAX_INLININGS`].
+    pub(crate) inlined: usize,
 }
 
 impl<'a> Cx<'a> {

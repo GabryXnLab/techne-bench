@@ -276,6 +276,12 @@ fn main() -> Result<ExitCode> {
     if !a.recall && a.fake == a.live {
         bail!("scegli esattamente uno fra --fake e --live");
     }
+    if a.fake {
+        let problems = techne_bench::check_search_cases();
+        if !problems.is_empty() {
+            bail!("casi di ricerca:\n{}", problems.join("\n"));
+        }
+    }
     let mut tasks = Vec::new();
     for f in &a.families {
         tasks.extend(load(&a.dir, f)?);

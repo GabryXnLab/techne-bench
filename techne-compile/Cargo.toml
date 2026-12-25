@@ -9,6 +9,9 @@ readme = "../README.md"
 keywords = ["agent", "llm", "code-mode", "compiler", "typescript"]
 categories = ["development-tools", "compilers"]
 
+[lib]
+doctest = false
+
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true

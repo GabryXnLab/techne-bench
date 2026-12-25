@@ -8,8 +8,9 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
+use crate::proposal::{NumberOrigin, mark_literals, number_origins};
 use crate::unverified::collect_numbers;
-use crate::{Effect, EffectTrust, HostApi, HostError, Limits, StopFn, ToolSpec, Vfs};
+use crate::{Access, Decision, Effect, EffectTrust, HostApi, HostError, Limits, SealedProposal, StopFn, ToolSpec, Vfs};
 
 /// Esito di uno strumento come lo dà il registro del cliente.
 #[derive(Debug, Clone, PartialEq)]
@@ -36,6 +37,12 @@ impl BackendReply {
 /// [`Effect::Propose`] deve calcolare la proposta senza applicarla.
 pub trait ToolBackend: Send {
     fn call(&mut self, tool: &str, args: &Value) -> BackendReply;
+
+    /// Descrive una scrittura che [`Gate::guarded`] ha trasformato in proposta, **senza eseguirla**: il gate non
+    /// passa mai una scrittura a [`ToolBackend::call`]. Un cliente può sostituirlo per mostrare un'anteprima.
+    fn propose(&mut self, tool: &str, _args: &Value) -> BackendReply {
+        BackendReply::ok(format!("proposta registrata: {tool}, da approvare"), Value::Null)
+    }
 }
 
 /// Whitelist per esecuzione: nome dello strumento e suo [`Effect`]. Il gate controlla ogni chiamata
@@ -107,14 +114,20 @@ struct State {
     calls: Vec<CallTrace>,
     proposals: Vec<Proposal>,
     provenance: Vec<f64>,
+    /// Per chiamata riuscita (indice, strumento, numeri dell'esito); le proposte no, ripetono i loro argomenti.
+    sources: Vec<(usize, String, Vec<f64>)>,
+    sealed: Vec<(Proposal, Vec<NumberOrigin>)>,
     vfs: Vfs,
     fatal: Option<HostError>,
+    /// Byte consumati di [`Limits::max_call_bytes`].
+    bytes: usize,
 }
 
 /// Il [`HostApi`] concreto di un'esecuzione. Si crea per ogni programma e si consuma con
 /// [`Gate::finish`].
 pub struct Gate {
     policy: Policy,
+    guard: Option<(Arc<Access>, BTreeMap<String, ToolSpec>)>,
     limits: Limits,
     stop: StopFn,
     state_enabled: AtomicBool,
@@ -136,10 +149,49 @@ fn shorten(s: &str, max: usize) -> String {
     }
 }
 
+/// Byte di `v` scritto in JSON, senza allocarlo.
+fn json_len(v: &Value) -> usize {
+    struct Count(usize);
+    impl std::io::Write for Count {
+        fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+            self.0 += buf.len();
+            Ok(buf.len())
+        }
+        fn flush(&mut self) -> std::io::Result<()> {
+            Ok(())
+        }
+    }
+    let mut count = Count(0);
+    // Un `Value` si serializza sempre e il contatore non fallisce.
+    let _ = serde_json::to_writer(&mut count, v);
+    count.0
+}
+
 impl Gate {
     pub fn new(backend: Box<dyn ToolBackend>, policy: Policy, vfs: Vfs, limits: Limits, stop: StopFn) -> Arc<Self> {
+        Self::build(backend, policy, None, vfs, limits, stop)
+    }
+
+    /// Un gate con politica per dominio: `specs` sono quelle originali del registro. A differenza di [`Gate::new`],
+    /// qui una scrittura non arriva mai al backend, nemmeno verificata e a livello [`crate::Level::Write`]: diventa
+    /// una proposta ([`Gate::take_sealed`]) che il cliente applica dopo [`Access::authorize`].
+    pub fn guarded(backend: Box<dyn ToolBackend>, specs: &[ToolSpec], access: Arc<Access>, vfs: Vfs, limits: Limits, stop: StopFn) -> Arc<Self> {
+        let specs: BTreeMap<String, ToolSpec> = specs.iter().map(|s| (s.name.clone(), s.clone())).collect();
+        let policy = Policy::new(specs.values().filter_map(|s| access.program_effect(s).map(|e| (s.name.clone(), e))));
+        Self::build(backend, policy, Some((access, specs)), vfs, limits, stop)
+    }
+
+    fn build(
+        backend: Box<dyn ToolBackend>,
+        policy: Policy,
+        guard: Option<(Arc<Access>, BTreeMap<String, ToolSpec>)>,
+        vfs: Vfs,
+        limits: Limits,
+        stop: StopFn,
+    ) -> Arc<Self> {
         Arc::new(Gate {
             policy,
+            guard,
             limits,
             stop,
             state_enabled: AtomicBool::new(false),
@@ -149,8 +201,11 @@ impl Gate {
                 calls: Vec::new(),
                 proposals: Vec::new(),
                 provenance: Vec::new(),
+                sources: Vec::new(),
+                sealed: Vec::new(),
                 vfs,
                 fatal: None,
+                bytes: 0,
             }),
         })
     }
@@ -173,6 +228,16 @@ impl Gate {
     /// Le variabili consegnate dal programma tramite [`STATE_FN`], se l'ha chiamata.
     pub fn take_state(&self) -> Option<Value> {
         self.lock().snapshot.take()
+    }
+
+    /// Le proposte dell'esecuzione, nello stesso ordine di [`crate::RunOutcome::proposals`], con l'origine dei numeri
+    /// e l'hash. Da chiamare dopo l'esecuzione; le toglie dal gate.
+    pub fn take_sealed(&self) -> Vec<SealedProposal> {
+        std::mem::take(&mut self.lock().sealed).into_iter().map(|(p, n)| SealedProposal::seal(p, n)).collect()
+    }
+
+    pub(crate) fn mark_literals(&self, program: &str) {
+        self.lock().sealed.iter_mut().for_each(|(_, n)| mark_literals(n, program));
     }
 
     pub(crate) fn take_record(&self) -> Record {
@@ -219,7 +284,47 @@ impl HostApi for Gate {
         if s.calls.len() >= self.limits.max_calls as usize {
             return Err(Self::fail(&mut s, tool, args, HostError::TooManyCalls(self.limits.max_calls)));
         }
-        let reply = s.backend.call(tool, args);
+        let max = self.limits.max_call_bytes;
+        let sent = s.bytes.saturating_add(json_len(args));
+        if sent > max {
+            // Gli argomenti non entrano nella traccia: sono loro a sforare.
+            return Err(Self::fail(&mut s, tool, &Value::Null, HostError::TooManyBytes(max)));
+        }
+        // Anche una chiamata negata dalla politica consuma il tetto di byte.
+        s.bytes = sent;
+        // Con una politica per dominio lo strumento si esegue solo se legge, o se calcola una proposta ed è verificato.
+        let mut run = true;
+        if let Some((access, specs)) = &self.guard {
+            let decision = match specs.get(tool) {
+                Some(spec) => access.decide_in_program(spec, args),
+                None => return Err(Self::fail(&mut s, tool, args, HostError::NotAllowed(tool.to_string()))),
+            };
+            run = match decision {
+                Decision::Run => true,
+                Decision::Propose => specs.get(tool).is_some_and(|x| x.effect == Effect::Propose && x.effect_trust == EffectTrust::Verified),
+                Decision::Deny(why) => return Err(Self::fail(&mut s, tool, args, HostError::Tool(format!("«{tool}» negato: {why}")))),
+            };
+        }
+        let reply = if run { s.backend.call(tool, args) } else { s.backend.propose(tool, args) };
+        let text = |t: &Option<String>| t.as_ref().map_or(0, String::len);
+        s.bytes = sent
+            .saturating_add(reply.brief.len())
+            .saturating_add(json_len(&reply.data))
+            .saturating_add(text(&reply.error))
+            .saturating_add(text(&reply.hint));
+        if s.bytes > max {
+            // Lo strumento ha girato: la traccia lo dice (`ok`), ma il suo esito non arriva al programma.
+            let e = HostError::TooManyBytes(max);
+            s.calls.push(CallTrace {
+                tool: tool.to_string(),
+                args: args.clone(),
+                ok: reply.ok,
+                brief: String::new(),
+                error: Some(e.to_string()),
+            });
+            s.fatal = Some(e.clone());
+            return Err(e);
+        }
         if !reply.ok {
             let e = reply.error.unwrap_or_else(|| "errore dello strumento".into());
             let msg = match reply.hint {
@@ -229,8 +334,15 @@ impl HostApi for Gate {
             return Err(Self::fail(&mut s, tool, args, HostError::Tool(msg)));
         }
         let state = &mut *s;
-        collect_numbers(&Value::String(reply.brief.clone()), &mut state.provenance);
-        collect_numbers(&reply.data, &mut state.provenance);
+        let mut numbers = Vec::new();
+        collect_numbers(&Value::String(reply.brief.clone()), &mut numbers);
+        collect_numbers(&reply.data, &mut numbers);
+        state.provenance.extend_from_slice(&numbers);
+        if effect != Effect::Propose {
+            let mut sorted = numbers;
+            sorted.sort_unstable_by(f64::total_cmp);
+            state.sources.push((state.calls.len(), tool.to_string(), sorted));
+        }
         state.calls.push(CallTrace {
             tool: tool.to_string(),
             args: args.clone(),
@@ -243,7 +355,9 @@ impl HostApi for Gate {
             Effect::Propose => {
                 let n = state.proposals.len() + 1;
                 let out = json!({"proposta": n, "risultato": reply.brief});
-                state.proposals.push(Proposal { tool: tool.to_string(), args: args.clone(), brief: reply.brief, data: reply.data });
+                let p = Proposal { tool: tool.to_string(), args: args.clone(), brief: reply.brief, data: reply.data };
+                state.sealed.push((p.clone(), number_origins(args, &state.sources)));
+                state.proposals.push(p);
                 out
             }
         })

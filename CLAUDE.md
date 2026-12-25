@@ -20,7 +20,8 @@ Ciò che serve solo al manutentore (`richieste/`, `jules_agent.yml`) è in `.git
 ## Comandi
 
 ```bash
-cargo test --workspace
+tachys prova                  # giro normale (prova solo ciò che il diff tocca); senza tachys: cargo test --workspace
+cargo nextest run --workspace # tutto, senza cache; test d'integrazione: un binario per crate (tests/it/)
 cargo run -p techne-bench -- --fake --compiti techne-example/compiti --famiglie X --tutti-gli-split --modi native,code:rhai
 cargo run -p techne-bench --features live -- --live ...   # costa: chiave in TECHNE_API_KEY; vedi BENCH.md
 ```

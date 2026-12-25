@@ -209,10 +209,14 @@ impl<'a> Checker<'a> {
         let keys: BTreeSet<String> = obj_props.iter().filter_map(|p| if let Prop::Init { key: PropKey::Name(k), .. } = p { Some(k.clone()) } else { None }).collect();
         let unknown: Vec<&String> = if closed { keys.iter().filter(|k| !props.contains_key(*k)).collect() } else { Vec::new() };
         let unused: Vec<&String> = props.keys().filter(|p| !keys.contains(*p)).collect();
-        let value_of = |k: &str| obj_props.iter().find_map(|p| match p {
-            Prop::Init { key: PropKey::Name(n), value } if n == k => Some(value),
-            _ => None,
-        });
+        // Gli argomenti li scrive il modello e possono essere migliaia: niente scansioni per chiave.
+        let mut by_name: HashMap<&str, &Expr> = HashMap::new();
+        for p in obj_props.iter() {
+            if let Prop::Init { key: PropKey::Name(n), value } = p {
+                by_name.entry(n.as_str()).or_insert(value);
+            }
+        }
+        let value_of = |k: &str| by_name.get(k).copied();
         let mut cands: Vec<(&String, Vec<&String>)> = unknown
             .iter()
             .map(|k| (*k, unused.iter().copied().filter(|p| near(k, p).is_some() && value_of(k).is_none_or(|v| compatible(v, &props[*p]))).collect()))
@@ -229,8 +233,13 @@ impl<'a> Checker<'a> {
         }
         let mut renames: Vec<(String, String)> = Vec::new();
         let mut found = Vec::new();
+        // Quante chiavi sconosciute vogliono ogni parametro (le chiavi di `cands` sono distinte).
+        let mut claims: HashMap<&str, u32> = HashMap::new();
+        for x in cands.iter().flat_map(|(_, c)| c) {
+            *claims.entry(x.as_str()).or_default() += 1;
+        }
         for (k, c) in &cands {
-            let shared = cands.iter().any(|(k2, c2)| k2 != k && c2.iter().any(|x| c.contains(x)));
+            let shared = c.iter().any(|x| claims[x.as_str()] > 1);
             match (&c[..], dynamic || shared) {
                 ([only], false) => renames.push(((*k).clone(), (*only).clone())),
                 _ => {

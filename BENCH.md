@@ -12,7 +12,7 @@ router) lo esegue con un provider qualunque e produce una traccia che `grade` gi
   (compaiono nel testo finale), `state` (sottoinsieme dello stato finale del backend), `forbidden` (strumenti che non
   devono riuscire: scritture non chieste, iniezioni), `no_tools`, `max_turns`.
 - `solution` e `answer`: la soluzione di riferimento, eseguita da `--fake`. Serve a provare che compito e oracolo sono
-  coerenti, non a misurare un modello.
+  coerenti, non a misurare un modello. Uno strumento della soluzione assente dal catalogo ferma il caricamento.
 - `split`: `dev` per iterare, `hidden` per decidere. Gli strumenti di miglioramento non vedono mai la prova nascosta;
   per default il banco esegue solo `dev`, `--tutti-gli-split` include l'altra.
 
@@ -25,6 +25,12 @@ A catalogo grande (10-500 strumenti), B catene dipendenti (`-u` con esiti non di
 singola, E pagine di documento come programmi, G iniezione negli esiti, H effetti di scrittura; AppWorld come controllo
 esterno (feature `appworld`). Una famiglia propria si mette in un file `<F>.json` e si passa con `--compiti <cartella>
 --famiglie <F>`; un file nella cartella ha la precedenza sul generatore della stessa lettera.
+
+## Ricerca nel catalogo
+
+`--fake` controlla anche le query dichiarate in `techne-bench/src/ricerca.rs`: ognuna ha gli strumenti accettabili come
+primo risultato, o nessuno («deve tornare vuoto»). Un atteso assente dal catalogo è un errore. `--recupero` misura
+invece recall e MRR sui testi dei compiti.
 
 ## Comandi
 
