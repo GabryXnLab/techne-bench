@@ -1,0 +1,3 @@
+# Ciò che i test chiedono alla macchina; si provano altrove con `fucina prova` (formato: build-kit, README.it.md §ambiente).
+comando = "cargo test --workspace --locked --no-fail-fast"
+minuti = 30
